@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jastip-in</title>
+    <title>SakuJajan</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="<?= base_url('assets/landing.css') ?>">
 </head>
@@ -13,7 +13,7 @@
     <div class="container navbar__inner">
         <a href="<?= site_url('/') ?>" class="brand" aria-label="Jastip-in Beranda">
             <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V7a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H5.9a1 1 0 0 1-1-.9l-1.1-11a1 1 0 0 1 1-1.1H7Zm2 0h6V7a3 3 0 0 0-6 0v1Z"/></svg>
-            <span>Jastip-in</span>
+            <span>SakuJajan</span>
         </a>
 
         <nav class="menu" aria-label="Menu utama">
@@ -24,8 +24,8 @@
         </nav>
 
         <div class="auth">
-            <a href="#login" class="btn btn--outline">Login</a>
-            <a href="#daftar" class="btn btn--solid">Daftar</a>
+            <a href="<?= site_url('login') ?>" class="btn btn--outline">Login</a>
+            <a href="<?= site_url('register') ?>" class="btn btn--solid">Daftar</a>
         </div>
     </div>
 </header>
@@ -34,7 +34,7 @@
     <section class="hero">
         <div class="container hero__inner">
             <div class="hero__text">
-                <h1>Jastip-in</h1>
+                <h1>SakuJajan</h1>
                 <p class="hero__lead">Pesan makanan dan barang di kantin sekolah dengan mudah!</p>
                 <p class="hero__sub">Praktis, cepat, dan terpercaya untuk seluruh warga sekolah.</p>
                 <a href="#daftar" class="btn btn--solid btn--lg">Mulai Sekarang &rarr;</a>
@@ -46,7 +46,7 @@
     <section class="info">
         <div class="container info__inner">
             <div class="steps">
-                <h2 class="pill">Langkah-langkah Menggunakan Jastip-in</h2>
+                <h2 class="pill">Langkah-langkah Menggunakan SakuJajan</h2>
                 <ol class="steps__list">
                     <li class="step">
                         <span class="step__no">1</span>
@@ -85,9 +85,9 @@
 
 <footer class="footer">
     <div class="container footer__inner">
-        <strong>Jastip-in</strong>
-        <span class="footer__tag">Bersama Jastip-in, kantin sekolah jadi lebih praktis!</span>
-        <span class="footer__copy">&copy; <?= date('Y') ?> Jastip-in. All rights reserved.</span>
+        <strong>SakuJajan</strong>
+        <span class="footer__tag">Bersama SakuJajan, kantin sekolah jadi lebih praktis!</span>
+        <span class="footer__copy">&copy; <?= date('Y') ?> SakuJajan. All rights reserved.</span>
     </div>
 </footer>
 
