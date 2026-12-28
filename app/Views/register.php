@@ -60,6 +60,10 @@
             <label for="password_confirm">Ulangi password</label>
             <input id="password_confirm" type="password" name="password_confirm" required>
             <button type="submit" class="btn btn--solid btn--lg">Daftar</button>
+            <button type="button" class="btn btn--solid btn--lg btn--back"
+                onclick="window.location.href='<?= base_url('/') ?>'">
+                    Kembali
+             </button>
         </form>
 
         <p>Sudah punya akun? <a href="<?= site_url('login') ?>">Login</a></p>

@@ -59,6 +59,10 @@
             <label for="password">Password</label>
             <input id="password" type="password" name="password" required>
             <button type="submit" class="btn btn--solid btn--lg">Login</button>
+            <button type="button" class="btn btn--solid btn--lg btn--back"
+                onclick="window.location.href='<?= base_url('/') ?>'">
+                    Kembali
+             </button>
         </form>
 
         <p>Belum punya akun? <a href="<?= site_url('register') ?>">Daftar</a></p>

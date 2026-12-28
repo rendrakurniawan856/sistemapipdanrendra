@@ -41,6 +41,8 @@ a { color: inherit; text-decoration: none; }
 .btn--solid:hover { background: var(--blue); border-color: var(--blue); }
 .btn--outline:hover { background: var(--soft); }
 .btn--lg { padding: 14px 30px; font-size: 17px; }
+.btn--back { background: #dc2626; color: var(--white); border-color: #dc2626; }
+.btn--back:hover { background: #b91c1c; border-color: #b91c1c; }
 
 /* Navbar */
 .navbar { background: var(--white); border-bottom: 1px solid #e6ebf5; }
@@ -111,10 +113,10 @@ a { color: inherit; text-decoration: none; }
     width: 52%;
     background:
         linear-gradient(145deg, rgba(29, 79, 184, .12), rgba(11, 42, 111, .22)),
-        url('../img/sekolah.jpg') center / cover no-repeat,
+        url('../img/SMK%20PGRI%203%20Sidoarjo%20Facade.png') center / cover no-repeat,
         #9db7e6;
     background-size: cover;
-    background-position: center;
+    background-position: center 30%;
     border-top-left-radius: 70% 100%;
     border-bottom-left-radius: 20% 100%;
 }
