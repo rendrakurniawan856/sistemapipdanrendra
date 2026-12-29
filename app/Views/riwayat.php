@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Toko - Jastip-in</title>
+    <title>Riwayat - Jastip-in</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="<?= base_url('assets/landing.css') ?>">
     <style>
@@ -15,16 +15,16 @@
 
 <header class="navbar">
     <div class="container navbar__inner">
-        <a href="<?= site_url('/') ?>" class="brand" aria-label="Jastip-in Beranda">
+        <a href="<?= site_url('/') ?>" class="brand" aria-label="SakuJajan Beranda">
             <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V7a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H5.9a1 1 0 0 1-1-.9l-1.1-11a1 1 0 0 1 1-1.1H7Zm2 0h6V7a3 3 0 0 0-6 0v1Z"/></svg>
-            <span>Jastip-in</span>
+            <span>SakuJajan</span>
         </a>
 
         <nav class="menu" aria-label="Menu utama">
             <a href="<?= site_url('/') ?>" class="menu__link">Beranda</a>
-            <a href="<?= site_url('toko') ?>" class="menu__link is-active">Toko</a>
-            <a href="<?= site_url('/') ?>#riwayat" class="menu__link">Riwayat</a>
-            <a href="<?= site_url('/') ?>#tentang" class="menu__link">Tentang</a>
+            <a href="<?= site_url('toko') ?>" class="menu__link">Toko</a>
+            <a href="<?= site_url('riwayat') ?>" class="menu__link is-active">Riwayat</a>
+            <a href="<?= site_url('tentang') ?>" class="menu__link">Tentang</a>
         </nav>
 
         <div class="auth">
@@ -35,7 +35,7 @@
 </header>
 
 <main class="toko container">
-    <h1>Riwayat Pemesanan</h1>
+    <h1>Riwayat</h1>
 </main>
 
 <footer class="footer">
