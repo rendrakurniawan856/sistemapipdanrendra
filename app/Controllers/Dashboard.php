@@ -14,6 +14,7 @@ class Dashboard extends BaseController
         return view('admin/dashboard', [
             'adminName' => session()->get('nama_lengkap'),
             'userCount' => $userCount,
+            'activeMenu' => 'dashboard',
         ]);
     }
 }
