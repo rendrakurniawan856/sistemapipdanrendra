@@ -12,3 +12,5 @@ $routes->get('/register', 'Auth::register');
 $routes->post('/register/process', 'Auth::registerProcess');
 $routes->get('/logout', 'Auth::logout');
 $routes->get('/dashboard', 'Dashboard::index', ['filter' => 'auth']);
+$routes->get('/toko', static fn () => view('toko'));
+$routes->get('/riwayat', static fn () => view('riwayat'), ['filter' => 'auth']);

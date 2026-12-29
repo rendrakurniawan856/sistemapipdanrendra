@@ -18,8 +18,8 @@
 
         <nav class="menu" aria-label="Menu utama">
             <a href="<?= site_url('/') ?>" class="menu__link is-active">Beranda</a>
-            <a href="#toko" class="menu__link">Toko</a>
-            <a href="#riwayat" class="menu__link">Riwayat</a>
+            <a href="<?= site_url('toko') ?>" class="menu__link">Toko</a>
+            <a href="<?= site_url('riwayat') ?>" class="menu__link">Riwayat</a>
             <a href="#tentang" class="menu__link">Tentang</a>
         </nav>
 
@@ -66,7 +66,7 @@
                     <li class="step">
                         <span class="step__no">4</span>
                         <strong>Ambil Pesanan</strong>
-                        <span>Ambil di kantin, atau diantar kurir ke kelas.</span>
+                        <span>Ambil di kantin</span>
                     </li>
                 </ol>
             </div>
