@@ -27,6 +27,7 @@ class Auth extends BaseController
         session()->set([
             'id'           => $user['id'],
             'nama_lengkap' => $user['nama_lengkap'],
+            'role'         => $user['role'],
             'logged_in'    => true,
         ]);
 
