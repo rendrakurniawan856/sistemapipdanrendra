@@ -15,3 +15,4 @@ class UserModel extends Model
         'role'
     ];
 }
+    

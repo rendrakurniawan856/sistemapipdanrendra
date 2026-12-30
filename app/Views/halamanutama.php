@@ -18,7 +18,7 @@
                 <h1>SakuJajan</h1>
                 <p class="hero__lead">Pesan makanan dan barang di kantin sekolah dengan mudah!</p>
                 <p class="hero__sub">Praktis, cepat, dan terpercaya untuk seluruh warga sekolah.</p>
-                <a href="#daftar" class="btn btn--solid btn--lg">Mulai Sekarang &rarr;</a>
+                <a href="<?= site_url(session('logged_in') ? 'toko' : 'register') ?>" class="btn btn--solid btn--lg">Mulai Sekarang &rarr;</a>
             </div>
         </div>
         <div class="hero__photo" role="img" aria-label="Suasana sekolah"></div>

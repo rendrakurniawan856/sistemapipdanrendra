@@ -19,26 +19,7 @@
 </head>
 <body>
 
-<header class="navbar">
-    <div class="container navbar__inner">
-        <a href="<?= site_url('/') ?>" class="brand" aria-label="SakuJajan Beranda">
-            <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V7a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H5.9a1 1 0 0 1-1-.9l-1.1-11a1 1 0 0 1 1-1.1H7Zm2 0h6V7a3 3 0 0 0-6 0v1Z"/></svg>
-            <span>SakuJajan</span>
-        </a>
-
-        <nav class="menu" aria-label="Menu utama">
-            <a href="<?= site_url('/') ?>" class="menu__link">Beranda</a>
-            <a href="<?= site_url('/') ?>#toko" class="menu__link">Toko</a>
-            <a href="<?= site_url('/') ?>#riwayat" class="menu__link">Riwayat</a>
-            <a href="<?= site_url('/') ?>#tentang" class="menu__link">Tentang</a>
-        </nav>
-
-        <div class="auth">
-            <a href="<?= site_url('login') ?>" class="btn btn--outline">Login</a>
-            <a href="<?= site_url('register') ?>" class="btn btn--solid">Daftar</a>
-        </div>
-    </div>
-</header>
+<?= view('navbar') ?>
 
 <main class="login">
     <div class="login__box">
@@ -59,11 +40,19 @@
             <input id="password" type="password" name="password" minlength="8" maxlength="72" required>
             <label for="password_confirm">Ulangi password</label>
             <input id="password_confirm" type="password" name="password_confirm" required>
+            <label for="role">Daftar sebagai</label>
+            <select id="role" name="role" required style="width:100%;padding:12px;font:inherit;border:1px solid rgba(128,128,128,.4);border-radius:8px">
+                <option value="pembeli" <?= old('role') === 'pembeli' ? 'selected' : '' ?>>Pembeli</option>
+                <option value="penjual" <?= old('role') === 'penjual' ? 'selected' : '' ?>>Penjual</option>
+            </select>
+            <p>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400">
+        <input type="checkbox" style="width:auto"
+               onclick="this.form.querySelectorAll('[name^=password]').forEach(i => i.type = this.checked ? 'text' : 'password')">
+        Tampilkan sandi
+    </label>
+</p>
             <button type="submit" class="btn btn--solid btn--lg">Daftar</button>
-            <button type="button" class="btn btn--solid btn--lg btn--back"
-                onclick="window.location.href='<?= base_url('/') ?>'">
-                    Kembali
-             </button>
         </form>
 
         <p>Sudah punya akun? <a href="<?= site_url('login') ?>">Login</a></p>
