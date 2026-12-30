@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="seller-layout">
-    <?= $this->include('seller/_sidebar', ['activeMenu' => $activeMenu ?? 'profile', 'sellerName' => $sellerName ?? 'Penjual']) ?>
+    <?= $this->include('seller/_sidebar', ['activeMenu' => $activeMenu ?? 'profile', 'sellerName' => $sellerName ?? 'Penjual', 'sellerPhoto' => $sellerPhoto ?? null]) ?>
 
     <div class="seller-workspace">
         <header class="seller-topbar">
@@ -49,11 +49,16 @@
                     <form action="<?= site_url('seller/profile') ?>" method="post" enctype="multipart/form-data">
                         <?= csrf_field() ?>
                         <div class="seller-profile-photo-area">
-                            <div class="seller-profile-photo" id="profile-photo-preview">
+                            <div class="seller-profile-photo">
+                                <div class="seller-profile-photo-mask" id="profile-photo-preview">
+                                    <?php if (! empty($user['photo'])) : ?>
+                                        <img src="<?= esc(base_url($user['photo']), 'attr') ?>" alt="Foto profil <?= esc($user['nama_lengkap'], 'attr') ?>">
+                                    <?php else : ?>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                                    <?php endif; ?>
+                                </div>
                                 <?php if (! empty($user['photo'])) : ?>
-                                    <img src="<?= esc(base_url($user['photo']), 'attr') ?>" alt="Foto profil <?= esc($user['nama_lengkap'], 'attr') ?>">
-                                <?php else : ?>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                                    <button class="seller-profile-photo-remove" type="submit" name="remove_photo" value="1" aria-label="Hapus foto profil" title="Hapus foto profil" onclick="return confirm('Hapus foto profil?')">×</button>
                                 <?php endif; ?>
                             </div>
                             <label class="seller-profile-photo-picker" for="photo">
@@ -142,11 +147,19 @@ document.getElementById('photo').addEventListener('change', function (event) {
     const file = event.target.files[0];
     if (!file) return;
 
-    const preview = document.getElementById('profile-photo-preview');
-    const image = document.createElement('img');
-    image.alt = 'Pratinjau foto profil';
-    image.src = URL.createObjectURL(file);
-    preview.replaceChildren(image);
+    const imageUrl = URL.createObjectURL(file);
+    const profileImage = document.createElement('img');
+    profileImage.alt = 'Pratinjau foto profil';
+    profileImage.src = imageUrl;
+    document.getElementById('profile-photo-preview').replaceChildren(profileImage);
+
+    const sidebarAvatar = document.querySelector('.seller-avatar');
+    if (sidebarAvatar) {
+        const sidebarImage = document.createElement('img');
+        sidebarImage.alt = '';
+        sidebarImage.src = imageUrl;
+        sidebarAvatar.replaceChildren(sidebarImage);
+    }
 });
 
 document.querySelectorAll('[data-password-toggle]').forEach(function (button) {

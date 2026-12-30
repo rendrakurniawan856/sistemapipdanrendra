@@ -24,12 +24,6 @@ class SellerDashboard extends BaseController
             return $seller;
         }
 
-        $seller['user'] = (new UserModel())->find(session()->get('id'));
-        if (! $seller['user']) {
-            session()->destroy();
-            return redirect()->to('/login');
-        }
-
         return view('seller/profile', $seller);
     }
 
@@ -40,14 +34,18 @@ class SellerDashboard extends BaseController
             return $seller;
         }
 
+        $user = $seller['user'];
+        $removePhoto = (string) $this->request->getPost('remove_photo') === '1';
+        $photo = $this->request->getFile('photo');
+        $hasNewPhoto = ! $removePhoto && $photo->getError() !== UPLOAD_ERR_NO_FILE;
+
         $rules = [
             'nama_lengkap' => 'required|max_length[100]',
             'email'        => 'permit_empty|valid_email|max_length[150]',
             'no_hp'        => 'permit_empty|max_length[30]',
         ];
-        $photo = $this->request->getFile('photo');
 
-        if ($photo->getError() !== UPLOAD_ERR_NO_FILE) {
+        if ($hasNewPhoto) {
             $rules['photo'] = 'uploaded[photo]|is_image[photo]|mime_in[photo,image/jpg,image/jpeg,image/png,image/webp]|max_size[photo,2048]';
         }
 
@@ -67,7 +65,9 @@ class SellerDashboard extends BaseController
             'no_hp'        => trim((string) $this->request->getPost('no_hp')) ?: null,
         ];
 
-        if ($photo->getError() !== UPLOAD_ERR_NO_FILE) {
+        if ($removePhoto) {
+            $data['photo'] = null;
+        } elseif ($hasNewPhoto) {
             $uploadDirectory = FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'profiles';
             if (! is_dir($uploadDirectory) && ! mkdir($uploadDirectory, 0755, true) && ! is_dir($uploadDirectory)) {
                 throw new \RuntimeException('Folder foto profil tidak dapat dibuat.');
@@ -83,9 +83,15 @@ class SellerDashboard extends BaseController
             throw new \RuntimeException('Profil gagal disimpan ke database.');
         }
 
+        if ($removePhoto || $hasNewPhoto) {
+            $this->removeStoredProfilePhoto($user['photo'] ?? null);
+        }
+
         session()->set('nama_lengkap', $data['nama_lengkap']);
 
-        return redirect()->to('/seller/profile')->with('success', 'Profil berhasil diperbarui.');
+        $message = $removePhoto ? 'Foto profil berhasil dihapus.' : 'Profil berhasil diperbarui.';
+
+        return redirect()->to('/seller/profile')->with('success', $message);
     }
 
     public function updatePassword()
@@ -209,9 +215,35 @@ class SellerDashboard extends BaseController
             return redirect()->to('/');
         }
 
+        $user = (new UserModel())->find(session()->get('id'));
+        if (! $user) {
+            session()->destroy();
+            return redirect()->to('/login');
+        }
+
         return [
-            'sellerName' => session()->get('nama_lengkap') ?: 'Siti Nurhaliza',
+            'sellerName'  => $user['nama_lengkap'] ?: 'Penjual',
+            'sellerPhoto' => $user['photo'] ?? null,
             'activeMenu' => $activeMenu,
+            'user'        => $user,
         ];
+    }
+
+    private function removeStoredProfilePhoto(?string $relativePath): void
+    {
+        if ($relativePath === null || $relativePath === '') {
+            return;
+        }
+
+        $prefix = 'uploads/profiles/';
+        $fileName = substr($relativePath, strlen($prefix));
+        if (strpos($relativePath, $prefix) !== 0 || $fileName === '' || basename($fileName) !== $fileName) {
+            throw new \RuntimeException('Lokasi foto profil tidak valid; file lama tidak dihapus.');
+        }
+
+        $filePath = FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'profiles' . DIRECTORY_SEPARATOR . $fileName;
+        if (is_file($filePath) && ! unlink($filePath)) {
+            throw new \RuntimeException('Foto profil lama tidak dapat dihapus dari penyimpanan.');
+        }
     }
 }

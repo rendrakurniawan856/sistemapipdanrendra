@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="seller-layout">
-    <?= $this->include('seller/_sidebar', ['activeMenu' => $activeMenu ?? 'dashboard', 'sellerName' => $sellerName ?? 'Penjual']) ?>
+    <?= $this->include('seller/_sidebar', ['activeMenu' => $activeMenu ?? 'dashboard', 'sellerName' => $sellerName ?? 'Penjual', 'sellerPhoto' => $sellerPhoto ?? null]) ?>
 
     <div class="seller-workspace">
         <header class="seller-topbar">

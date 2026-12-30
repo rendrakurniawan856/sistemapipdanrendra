@@ -13,7 +13,11 @@ $sellerName = $sellerName ?? 'Penjual';
 
     <a class="seller-profile <?= $activeMenu === 'profile' ? 'is-active' : '' ?>" href="<?= site_url('seller/profile') ?>" <?= $activeMenu === 'profile' ? 'aria-current="page"' : '' ?>>
         <span class="seller-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <?php if (! empty($sellerPhoto)) : ?>
+                <img src="<?= esc(base_url($sellerPhoto), 'attr') ?>" alt="">
+            <?php else : ?>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <?php endif; ?>
         </span>
         <div>
             <strong>Penjual</strong>
