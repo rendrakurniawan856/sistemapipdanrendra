@@ -26,4 +26,7 @@ $routes->post('/seller/profile/password', 'SellerDashboard::updatePassword', ['f
 $routes->get('/seller/orders', 'SellerDashboard::orders', ['filter' => 'auth']);
 $routes->get('/seller/products', 'SellerDashboard::products', ['filter' => 'auth']);
 $routes->get('/seller/products/new', 'SellerDashboard::newProduct', ['filter' => 'auth']);
+$routes->get('/seller/products/(:num)/edit', 'SellerDashboard::editProduct/$1', ['filter' => 'auth']);
 $routes->post('/seller/products', 'SellerDashboard::createProduct', ['filter' => 'auth']);
+$routes->post('/seller/products/(:num)', 'SellerDashboard::updateProduct/$1', ['filter' => 'auth']);
+$routes->post('/seller/products/(:num)/delete', 'SellerDashboard::deleteProduct/$1', ['filter' => 'auth']);

@@ -8,7 +8,7 @@ $sellerName = $sellerName ?? 'Penjual';
             <path d="M14 25h36l-3-10H17l-3 10Zm4 4v20h28V29M21 49V38h22v11M11 25h42c0 7-5 11-10 11-4 0-7-3-8-7-1 4-4 7-8 7-5 0-9-4-9-11H11Zm20 4c-1 4-4 7-8 7-5 0-9-4-9-11h26c0 7-5 11-10 11-4 0-7-3-8-7"/>
             <path d="M21 15v-4a11 11 0 0 1 22 0v4"/>
         </svg>
-        <strong>Jastip-in</strong>
+        <strong>SakuJajan</strong>
     </a>
 
     <a class="seller-profile <?= $activeMenu === 'profile' ? 'is-active' : '' ?>" href="<?= site_url('seller/profile') ?>" <?= $activeMenu === 'profile' ? 'aria-current="page"' : '' ?>>
@@ -53,3 +53,18 @@ $sellerName = $sellerName ?? 'Penjual';
         <span>Logout</span>
     </a>
 </aside>
+
+<div class="seller-confirm-backdrop" id="seller-confirm-modal" hidden>
+    <section class="seller-confirm-panel" role="alertdialog" aria-modal="true" aria-labelledby="seller-confirm-title" aria-describedby="seller-confirm-message" tabindex="-1">
+        <span class="seller-confirm-icon" aria-hidden="true">!</span>
+        <div class="seller-confirm-content">
+            <h2 id="seller-confirm-title">Konfirmasi Tindakan</h2>
+            <p id="seller-confirm-message"></p>
+            <div class="seller-confirm-actions">
+                <button class="seller-confirm-cancel" type="button" data-confirm-cancel>Batal</button>
+                <button class="seller-confirm-accept" type="button" data-confirm-accept>OK</button>
+            </div>
+        </div>
+    </section>
+</div>
+<script src="<?= base_url('assets/seller.js') ?>"></script>

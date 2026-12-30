@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kelola Produk - Jastip-in</title>
+    <title>Kelola Produk - SakuJajan</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="<?= base_url('assets/seller.css') ?>">
 </head>
@@ -36,6 +36,9 @@
                 <?php if (session('success')) : ?>
                     <p class="seller-alert seller-alert--success" role="status"><?= esc(session('success')) ?></p>
                 <?php endif; ?>
+                <?php if (session('error')) : ?>
+                    <p class="seller-alert seller-alert--error" role="alert"><?= esc(session('error')) ?></p>
+                <?php endif; ?>
                 <div class="seller-table-wrap">
                     <table class="seller-products-table">
                         <thead>
@@ -43,6 +46,7 @@
                             <th>No</th>
                             <th>Gambar</th>
                             <th>Nama Produk</th>
+                            <th>Deskripsi</th>
                             <th>Harga</th>
                             <th>Stok</th>
                             <th>Kategori</th>
@@ -57,16 +61,25 @@
                                     <td><?= $index + 1 ?></td>
                                     <td><img class="seller-product-thumb" src="<?= esc(base_url($product['image']), 'attr') ?>" alt="<?= esc($product['name'], 'attr') ?>"></td>
                                     <td><?= esc($product['name']) ?></td>
+                                    <td><span class="seller-product-description" title="<?= esc((string) ($product['description'] ?? ''), 'attr') ?>"><?= esc(trim((string) ($product['description'] ?? '')) ?: 'Belum ada deskripsi.') ?></span></td>
                                     <td>Rp<?= number_format((float) $product['price'], 0, ',', '.') ?></td>
                                     <td><?= number_format((int) $product['stock'], 0, ',', '.') ?></td>
                                     <td><span class="seller-category"><?= esc($product['category']) ?></span></td>
                                     <td><span class="seller-stock <?= (int) $product['stock'] > 0 ? 'is-available' : 'is-empty' ?>"><?= (int) $product['stock'] > 0 ? 'Tersedia' : 'Habis' ?></span></td>
-                                    <td>—</td>
+                                    <td>
+                                        <div class="seller-product-actions">
+                                            <a class="seller-product-edit" href="<?= site_url('seller/products/' . $product['id'] . '/edit') ?>">Edit</a>
+                                            <form action="<?= site_url('seller/products/' . $product['id'] . '/delete') ?>" method="post">
+                                                <?= csrf_field() ?>
+                                                <button class="seller-product-delete" type="submit" data-confirm-message="Apakah Anda yakin ingin menghapus produk ini?">Hapus</button>
+                                            </form>
+                                        </div>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php else : ?>
                         <tr>
-                            <td colspan="8">
+                            <td colspan="9">
                                 <div class="seller-list-empty">
                                     <svg viewBox="0 0 80 80" aria-hidden="true"><path d="m40 8 31 15-31 16L9 23 40 8Zm-31 24 31 16v28L9 60V32Zm62 0L40 48v28l31-16V32Z"/></svg>
                                     <strong>Belum ada produk.</strong>
@@ -89,8 +102,8 @@
         </main>
 
         <footer class="seller-footer">
-            <span>© <?= date('Y') ?> Jastip-in. All rights reserved.</span>
-            <span>Penjual | <a href="<?= site_url('/') ?>">Jastip-in</a></span>
+            <span>© <?= date('Y') ?> SakuJajan. All rights reserved.</span>
+            <span>Penjual | <a href="<?= site_url('/') ?>">SakuJajan</a></span>
         </footer>
     </div>
 </div>

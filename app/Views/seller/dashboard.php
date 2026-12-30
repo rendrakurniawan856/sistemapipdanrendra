@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard Penjual - Jastip-in</title>
+    <title>Dashboard Penjual - SakuJajan</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="<?= base_url('assets/seller.css') ?>">
 </head>
@@ -95,8 +95,8 @@
         </main>
 
         <footer class="seller-footer">
-            <span>© <?= date('Y') ?> Jastip-in. All rights reserved.</span>
-            <span>Penjual | <a href="<?= site_url('/') ?>">Jastip-in</a></span>
+            <span>© <?= date('Y') ?> SakuJajan. All rights reserved.</span>
+            <span>Penjual | <a href="<?= site_url('/') ?>">SakuJajan</a></span>
         </footer>
     </div>
 </div>

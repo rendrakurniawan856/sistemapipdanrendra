@@ -147,6 +147,18 @@ class SellerDashboard extends BaseController
         return $this->renderSellerPage('seller/product_form', 'products');
     }
 
+    public function editProduct(int $productId)
+    {
+        $seller = $this->sellerPageData('products');
+        if ($seller instanceof \CodeIgniter\HTTP\RedirectResponse) {
+            return $seller;
+        }
+
+        $seller['product'] = $this->findSellerProduct($productId);
+
+        return view('seller/product_form', $seller);
+    }
+
     public function createProduct()
     {
         $seller = $this->sellerPageData('products');
@@ -154,37 +166,15 @@ class SellerDashboard extends BaseController
             return $seller;
         }
 
-        $rules = [
-            'name'        => 'required|max_length[120]',
-            'price'       => 'required|decimal|greater_than[0]|less_than_equal_to[9999999999]',
-            'stock'       => 'required|integer|greater_than_equal_to[0]|less_than_equal_to[2147483647]',
-            'category'    => 'required|in_list[Makanan,Minuman,Lainnya]',
-            'description' => 'permit_empty|max_length[2000]',
-            'image'       => 'uploaded[image]|is_image[image]|mime_in[image,image/jpg,image/jpeg,image/png,image/webp]|max_size[image,2048]',
-        ];
-
-        if (! $this->validate($rules)) {
+        if (! $this->validate($this->productRules(true))) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
         $image = $this->request->getFile('image');
-        $uploadDirectory = FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'products';
-
-        if (! is_dir($uploadDirectory) && ! mkdir($uploadDirectory, 0755, true) && ! is_dir($uploadDirectory)) {
-            throw new \RuntimeException('Folder upload produk tidak dapat dibuat.');
-        }
-
-        $imageName = $image->getRandomName();
-        $image->move($uploadDirectory, $imageName);
-
-        $inserted = (new ProductModel())->insert([
+        $imagePath = $this->saveProductImage($image);
+        $inserted = (new ProductModel())->insert($this->productData() + [
             'seller_id'   => session()->get('id'),
-            'name'        => trim((string) $this->request->getPost('name')),
-            'price'       => $this->request->getPost('price'),
-            'stock'       => $this->request->getPost('stock'),
-            'category'    => $this->request->getPost('category'),
-            'description' => trim((string) $this->request->getPost('description')),
-            'image'       => 'uploads/products/' . $imageName,
+            'image'       => $imagePath,
         ]);
 
         if ($inserted === false) {
@@ -192,6 +182,63 @@ class SellerDashboard extends BaseController
         }
 
         return redirect()->to('/seller/products')->with('success', 'Produk berhasil ditambahkan.');
+    }
+
+    public function updateProduct(int $productId)
+    {
+        $seller = $this->sellerPageData('products');
+        if ($seller instanceof \CodeIgniter\HTTP\RedirectResponse) {
+            return $seller;
+        }
+
+        $product = $this->findSellerProduct($productId);
+        $image = $this->request->getFile('image');
+        $hasNewImage = $image->getError() !== UPLOAD_ERR_NO_FILE;
+
+        if (! $this->validate($this->productRules(false, $hasNewImage))) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $data = $this->productData();
+        $newImagePath = null;
+        if ($hasNewImage) {
+            $newImagePath = $this->saveProductImage($image);
+            $data['image'] = $newImagePath;
+        }
+
+        $updated = (new ProductModel())->update($productId, $data);
+        if ($updated === false) {
+            throw new \RuntimeException('Produk gagal diperbarui.');
+        }
+
+        if ($newImagePath !== null) {
+            $this->removeProductImage($product['image']);
+        }
+
+        return redirect()->to('/seller/products')->with('success', 'Produk berhasil diperbarui.');
+    }
+
+    public function deleteProduct(int $productId)
+    {
+        $seller = $this->sellerPageData('products');
+        if ($seller instanceof \CodeIgniter\HTTP\RedirectResponse) {
+            return $seller;
+        }
+
+        $product = $this->findSellerProduct($productId);
+        $deleted = db_connect()
+            ->table('products')
+            ->where('id', $productId)
+            ->where('seller_id', session()->get('id'))
+            ->delete();
+
+        if (! $deleted) {
+            throw new \RuntimeException('Produk gagal dihapus dari database.');
+        }
+
+        $this->removeProductImage($product['image']);
+
+        return redirect()->to('/seller/products')->with('success', 'Produk berhasil dihapus.');
     }
 
     private function renderSellerPage(string $view, string $activeMenu)
@@ -202,6 +249,79 @@ class SellerDashboard extends BaseController
         }
 
         return view($view, $seller);
+    }
+
+    private function findSellerProduct(int $productId): array
+    {
+        $product = (new ProductModel())
+            ->where('seller_id', session()->get('id'))
+            ->find($productId);
+
+        if (! $product) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Produk tidak ditemukan.');
+        }
+
+        return $product;
+    }
+
+    private function productRules(bool $imageRequired, bool $hasImage = false): array
+    {
+        $rules = [
+            'name'        => 'required|max_length[120]',
+            'price'       => 'required|decimal|greater_than[0]|less_than_equal_to[9999999999]',
+            'stock'       => 'required|integer|greater_than_equal_to[0]|less_than_equal_to[2147483647]',
+            'category'    => 'required|in_list[Makanan,Minuman,Lainnya]',
+            'description' => 'permit_empty|max_length[2000]',
+        ];
+
+        if ($imageRequired || $hasImage) {
+            $rules['image'] = 'uploaded[image]|is_image[image]|mime_in[image,image/jpg,image/jpeg,image/png,image/webp]|max_size[image,2048]';
+        }
+
+        return $rules;
+    }
+
+    private function productData(): array
+    {
+        return [
+            'name'        => trim((string) $this->request->getPost('name')),
+            'price'       => $this->request->getPost('price'),
+            'stock'       => $this->request->getPost('stock'),
+            'category'    => $this->request->getPost('category'),
+            'description' => trim((string) $this->request->getPost('description')),
+        ];
+    }
+
+    private function saveProductImage(\CodeIgniter\HTTP\Files\UploadedFile $image): string
+    {
+        $uploadDirectory = FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'products';
+
+        if (! is_dir($uploadDirectory) && ! mkdir($uploadDirectory, 0755, true) && ! is_dir($uploadDirectory)) {
+            throw new \RuntimeException('Folder upload produk tidak dapat dibuat.');
+        }
+
+        $imageName = $image->getRandomName();
+        $image->move($uploadDirectory, $imageName);
+
+        return 'uploads/products/' . $imageName;
+    }
+
+    private function removeProductImage(?string $relativePath): void
+    {
+        if ($relativePath === null || $relativePath === '') {
+            return;
+        }
+
+        $prefix = 'uploads/products/';
+        $fileName = substr($relativePath, strlen($prefix));
+        if (strpos($relativePath, $prefix) !== 0 || $fileName === '' || basename($fileName) !== $fileName) {
+            throw new \RuntimeException('Lokasi gambar produk tidak valid; file tidak dihapus.');
+        }
+
+        $filePath = FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'products' . DIRECTORY_SEPARATOR . $fileName;
+        if (is_file($filePath) && ! unlink($filePath)) {
+            throw new \RuntimeException('Gambar produk tidak dapat dihapus dari penyimpanan.');
+        }
     }
 
     private function sellerPageData(string $activeMenu)

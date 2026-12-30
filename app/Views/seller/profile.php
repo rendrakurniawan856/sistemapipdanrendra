@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Profil Penjual - Jastip-in</title>
+    <title>Profil Penjual - SakuJajan</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="<?= base_url('assets/seller.css') ?>">
 </head>
@@ -58,7 +58,7 @@
                                     <?php endif; ?>
                                 </div>
                                 <?php if (! empty($user['photo'])) : ?>
-                                    <button class="seller-profile-photo-remove" type="submit" name="remove_photo" value="1" aria-label="Hapus foto profil" title="Hapus foto profil" onclick="return confirm('Hapus foto profil?')">×</button>
+                                    <button class="seller-profile-photo-remove" type="submit" name="remove_photo" value="1" aria-label="Hapus foto profil" title="Hapus foto profil" data-confirm-message="Apakah Anda yakin ingin menghapus foto profil?">×</button>
                                 <?php endif; ?>
                             </div>
                             <label class="seller-profile-photo-picker" for="photo">
@@ -137,8 +137,8 @@
         </main>
 
         <footer class="seller-footer">
-            <span>© <?= date('Y') ?> Jastip-in. All rights reserved.</span>
-            <span>Penjual | <a href="<?= site_url('/') ?>">Jastip-in</a></span>
+            <span>© <?= date('Y') ?> SakuJajan. All rights reserved.</span>
+            <span>Penjual | <a href="<?= site_url('/') ?>">SakuJajan</a></span>
         </footer>
     </div>
 </div>
