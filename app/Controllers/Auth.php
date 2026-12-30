@@ -7,7 +7,10 @@ class Auth extends BaseController
 {
     public function index()
     {
-        return session('logged_in') ? redirect()->to('dashboard') : view('login');
+        if (session()->get('logged_in')) {
+            return $this->redirectByRole();
+        }
+        return view('login');
     }
 
     public function loginProcess()
@@ -21,12 +24,15 @@ class Auth extends BaseController
         session()->regenerate();
         session()->set(['id' => $user['id'], 'nama_lengkap' => $user['nama_lengkap'], 'role' => $user['role'], 'logged_in' => true]);
 
-        return redirect()->to('dashboard');
+        return $this->redirectByRole();
     }
 
     public function register()
     {
-        return session('logged_in') ? redirect()->to('dashboard') : view('register');
+        if (session()->get('logged_in')) {
+            return $this->redirectByRole();
+        }
+        return view('register');
     }
 
     public function registerProcess()
@@ -57,5 +63,20 @@ class Auth extends BaseController
     {
         session()->destroy();
         return redirect()->to('login');
+    }
+
+    private function redirectByRole()
+    {
+        $role = strtolower((string) session()->get('role'));
+
+        if ($role === 'admin') {
+            return redirect()->to('/dashboard');
+        }
+
+        if (in_array($role, ['penjual', 'seller'], true)) {
+            return redirect()->to('/seller/dashboard');
+        }
+
+        return redirect()->to('/');
     }
 }

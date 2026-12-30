@@ -12,7 +12,10 @@ class UserModel extends Model
         'username',
         'password',
         'nama_lengkap',
-        'role'
+        'role',
+        'email',
+        'no_hp',
+        'photo',
     ];
 }
     
