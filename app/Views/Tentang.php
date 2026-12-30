@@ -1,56 +1,69 @@
+<?php
+$fitur = [
+    ['⚡', 'Praktis & Cepat', 'Pesan dengan mudah, tanpa ribet.'],
+    ['🛡️', 'Aman & Terpercaya', 'Transaksi aman dengan sistem yang terpercaya.'],
+    ['👥', 'Untuk Semua Siswa', 'Nikmati layanan jastip untuk seluruh warga sekolah.'],
+];
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tentang - Jastip-in</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="<?= base_url('assets/landing.css') ?>">
-    <style>
-        body { display: flex; flex-direction: column; min-height: 100vh; }
-        .toko { flex: 1; width: 100%; padding-top: 48px; padding-bottom: 48px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tentang - Jastip-in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--biru:#0d2f6e;--muda:#d6e4fd;--garis:#e8ebf2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,sans-serif;color:var(--biru);background:#fff}
+a{text-decoration:none;color:var(--biru)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px max(16px,11vw);border-bottom:1px solid var(--garis)}
+.logo{font-size:2rem;font-weight:700}
+nav{display:flex;gap:8px}
+nav a,.tombol{display:inline-block;padding:10px 24px;border-radius:30px;font-weight:600}
+nav a.aktif,.penuh{background:var(--biru);color:#fff}
+.tombol{border:2px solid var(--biru)}
+main{max-width:1760px;margin:auto;padding:24px 4.5% 56px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.label{display:inline-block;background:var(--muda);border-radius:14px;padding:8px 18px;font-weight:600}
+h1{font-size:clamp(2.2rem,4vw,3.8rem);margin:14px 0}
+.hero p{font-size:1.15rem;line-height:1.7}
+.hero ul{list-style:none;padding:0;font-size:1.1rem}
+.hero li{position:relative;padding-left:44px;margin:12px 0}
+.hero li::before{content:"✓";position:absolute;left:2px;top:2px;width:25px;height:25px;border-radius:50%;background:var(--biru);color:#fff;font-size:.85rem;display:grid;place-items:center}
+.hero img{width:100%}
+.fitur{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:40px}
+.fitur article{display:flex;gap:30px;align-items:center;border:1px solid var(--garis);border-radius:22px;padding:28px 34px}
+.ikon{flex:none;width:110px;height:110px;border-radius:50%;background:var(--muda);display:grid;place-items:center;font-size:2.8rem}
+.fitur h2{font-size:1.4rem;margin:0 0 8px}
+.fitur p{margin:0;line-height:1.7}
+@media(max-width:900px){.hero{grid-template-columns:1fr}nav a{padding:8px 12px}.fitur{grid-template-columns:1fr}.ikon{width:72px;height:72px;font-size:1.8rem}}
+</style>
 </head>
 <body>
-
-<header class="navbar">
-    <div class="container navbar__inner">
-        <a href="<?= site_url('/') ?>" class="brand" aria-label="SakuJaja Beranda">
-            <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V7a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H5.9a1 1 0 0 1-1-.9l-1.1-11a1 1 0 0 1 1-1.1H7Zm2 0h6V7a3 3 0 0 0-6 0v1Z"/></svg>
-            <span>SakuJajan</span>
-        </a>
-
-        <nav class="menu" aria-label="Menu utama">
-            <a href="<?= site_url('/') ?>" class="menu__link">Beranda</a>
-            <a href="<?= site_url('toko') ?>" class="menu__link">Toko</a>
-            <a href="<?= site_url('riwayat') ?>" class="menu__link">Riwayat</a>
-            <a href="<?= site_url('tentang') ?>" class="menu__link is-active">Tentang</a>
-        </nav>
-
-        <div class="auth">
-            <a href="<?= site_url('login') ?>" class="btn btn--outline">Login</a>
-            <a href="<?= site_url('register') ?>" class="btn btn--solid">Daftar</a>
+<?= view('navbar') ?>
+<main>
+    <section class="hero">
+        <div>
+            <span class="label">Tentang Kami</span>
+            <h1>Tentang Jastip-in</h1>
+            <p>Jastip-in memudahkan warga sekolah memesan makanan dan barang di kantin dengan cara yang praktis, cepat, dan terpercaya.</p>
+            <ul>
+                <li><b>Beli Sekarang</b> hanya saat jam istirahat. Di luar itu, pilih <b>Pre-order</b>.</li>
+                <li>Pesanan bisa dibatalkan dalam <b>30 detik</b> setelah dibuat.</li>
+                <li>Pesanan diambil di kantin, atau diantar kurir ke kelas.</li>
+            </ul>
         </div>
-    </div>
-</header>
-
-<main class="toko container">
-    <h1>Tentang Jastip-in</h1>
-    <p>Jastip-in memudahkan warga sekolah memesan makanan dan barang di kantin.</p>
-    <ul>
-        <li><b>Beli Sekarang</b> hanya saat jam istirahat. Di luar itu, pilih <b>Pre-order</b>.</li>
-        <li>Pesanan bisa dibatalkan dalam <b>30 detik</b> setelah dibuat.</li>
-        <li>Pesanan diambil di kantin, atau diantar kurir ke kelas.</li>
-    </ul>
+        <img src="<?= base_url('assets/tentang/ilustrasi.jpg') ?>" alt="Aplikasi Jastip-in dengan minuman, burger, dan keripik">
+    </section>
+    <section class="fitur">
+        <?php foreach ($fitur as [$ikon, $judul, $teks]) : ?>
+            <article>
+                <span class="ikon" aria-hidden="true"><?= $ikon ?></span>
+                <div><h2><?= esc($judul) ?></h2><p><?= esc($teks) ?></p></div>
+            </article>
+        <?php endforeach ?>
+    </section>
 </main>
-
-<footer class="footer">
-    <div class="container footer__inner">
-        <strong>Jastip-in</strong>
-        <span class="footer__tag">Bersama Jastip-in, kantin sekolah jadi lebih praktis!</span>
-        <span class="footer__copy">&copy; <?= date('Y') ?> Jastip-in. All rights reserved.</span>
-    </div>
-</footer>
-
 </body>
 </html>
