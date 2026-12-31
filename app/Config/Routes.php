@@ -17,7 +17,7 @@ $routes->get('/register', 'Auth::register');
 $routes->post('/register/process', 'Auth::registerProcess');
 $routes->get('/logout', 'Auth::logout');
 
-$routes->get('/dashboard', 'Dashboard::index', ['filter' => 'admin']);
+$routes->get('/dashboard', 'Dashboard::index', ['filter' => 'auth']);
 $routes->get('/admin/toko', 'Toko::index', ['filter' => 'admin']);
 $routes->get('/seller/dashboard', 'SellerDashboard::index', ['filter' => 'auth']);
 $routes->get('/seller/profile', 'SellerDashboard::profile', ['filter' => 'auth']);
@@ -30,3 +30,7 @@ $routes->get('/seller/products/(:num)/edit', 'SellerDashboard::editProduct/$1', 
 $routes->post('/seller/products', 'SellerDashboard::createProduct', ['filter' => 'auth']);
 $routes->post('/seller/products/(:num)', 'SellerDashboard::updateProduct/$1', ['filter' => 'auth']);
 $routes->post('/seller/products/(:num)/delete', 'SellerDashboard::deleteProduct/$1', ['filter' => 'auth']);
+$routes->get('/profil', 'Profil::index', ['filter' => 'auth']);
+$routes->get('/profil', 'Profil::index', ['filter' => 'auth']);
+$routes->post('/profil/update', 'Profil::update', ['filter' => 'auth']);
+$routes->post('/profil/password', 'Profil::password', ['filter' => 'auth']);

@@ -36,7 +36,7 @@ $menu = ['/' => 'Beranda', 'toko' => 'Toko', 'riwayat' => 'Riwayat', 'tentang' =
             <span>🛒 <b id="hitung">0</b></span>
         <?php endif ?>
         <?php if (session('logged_in')) : ?>
-            <a href="<?= site_url('dashboard') ?>">Profil</a>
+            <a href="<?= site_url('profil') ?>">Profil</a>
             <a class="penuh" href="<?= site_url('logout') ?>">Logout</a>
         <?php else : ?>
             <a href="<?= site_url('login') ?>">Login</a>

@@ -7,10 +7,7 @@ class Auth extends BaseController
 {
     public function index()
     {
-        if (session()->get('logged_in')) {
-            return $this->redirectByRole();
-        }
-        return view('login');
+        return session('logged_in') ? redirect()->to('dashboard') : view('login');
     }
 
     public function loginProcess()
@@ -24,15 +21,12 @@ class Auth extends BaseController
         session()->regenerate();
         session()->set(['id' => $user['id'], 'nama_lengkap' => $user['nama_lengkap'], 'role' => $user['role'], 'logged_in' => true]);
 
-        return $this->redirectByRole();
+        return redirect()->to('dashboard');
     }
 
     public function register()
     {
-        if (session()->get('logged_in')) {
-            return $this->redirectByRole();
-        }
-        return view('register');
+        return session('logged_in') ? redirect()->to('dashboard') : view('register');
     }
 
     public function registerProcess()
@@ -49,34 +43,33 @@ class Auth extends BaseController
             return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
         }
 
-        (new UserModel())->insert([
+        $data = [
             'nama_lengkap' => $this->request->getPost('nama_lengkap'),
             'username'     => $this->request->getPost('username'),
             'role'         => $this->request->getPost('role'),
             'password'     => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+        ];
+
+        $id = (new UserModel())->insert($data);
+
+        if (! $id) {
+            return redirect()->back()->withInput()->with('error', 'Pendaftaran gagal, coba lagi.');
+        }
+
+        session()->regenerate();
+        session()->set([
+            'id'           => $id,
+            'nama_lengkap' => $data['nama_lengkap'],
+            'role'         => $data['role'],
+            'logged_in'    => true,
         ]);
 
-        return redirect()->to('login')->with('success', 'Registrasi berhasil, silakan login.');
+        return redirect()->to('dashboard');
     }
 
     public function logout()
     {
         session()->destroy();
         return redirect()->to('login');
-    }
-
-    private function redirectByRole()
-    {
-        $role = strtolower((string) session()->get('role'));
-
-        if ($role === 'admin') {
-            return redirect()->to('/dashboard');
-        }
-
-        if (in_array($role, ['penjual', 'seller'], true)) {
-            return redirect()->to('/seller/dashboard');
-        }
-
-        return redirect()->to('/');
     }
 }

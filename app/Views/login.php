@@ -48,7 +48,7 @@
 </p>
             <button type="submit" class="btn btn--solid btn--lg">Login</button>
             <button type="button" class="btn btn--solid btn--lg btn--back"
-                onclick="window.location.href='<?= base_url('/') ?>'">
+                 onclick="window.location.href='<?= base_url('/') ?>'">
                     Kembali
              </button>
         </form>

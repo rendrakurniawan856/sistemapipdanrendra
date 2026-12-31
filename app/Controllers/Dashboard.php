@@ -1,20 +1,10 @@
 <?php
 namespace App\Controllers;
 
-use App\Models\UserModel;
-
 class Dashboard extends BaseController
 {
-    public function index()
+    public function index(): string
     {
-        $userCount = (new UserModel())
-            ->where('role !=', 'admin')
-            ->countAllResults();
-
-        return view('admin/dashboard', [
-            'adminName' => session()->get('nama_lengkap'),
-            'userCount' => $userCount,
-            'activeMenu' => 'dashboard',
-        ]);
+        return view('dashboard');
     }
 }
