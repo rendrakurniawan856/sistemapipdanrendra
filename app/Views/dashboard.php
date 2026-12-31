@@ -1,13 +1,7 @@
 <?php
 $nama = (string) (session('nama_lengkap') ?: 'Pengguna');
-// Data contoh: ganti dengan data pesanan dari database.
-$statistik = [
-    ['🛒', '#dbe8fd', 'Pesanan Aktif', '0', 'Pesanan sedang diproses'],
-    ['✅', '#d8f3e3', 'Total Pesanan', '0', 'Sejak bergabung'],
-    ['👛', '#e8e0fb', 'Total Pengeluaran', 'Rp 0', 'Belanjaan kamu'],
-    ['⭐', '#fdf0d5', 'Saldo', 'Rp 0', 'Top Up Saldo →'],
-];
 $pesanan = [];
+$produkTersedia = $produkTersedia ?? [];
 $menu = [['dashboard', '🏠', 'Dashboard'], ['toko', '🏪', 'Toko'], ['toko', '🛒', 'Keranjang'],
          ['riwayat', '🕒', 'Riwayat Pesanan'], ['profil', '👤', 'Profil'], ['tentang', '❓', 'Bantuan']];
 ?>
@@ -39,14 +33,18 @@ h1{margin:0;font-size:2.3rem}
 .hero h2 small{display:block;font-size:.7em}
 .hero img{width:45%;object-fit:cover}
 .btn{display:inline-block;background:#0d2a6e;color:#fff;border-radius:30px;padding:10px 24px;font-weight:600}
-.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:24px 0}
 .kotak{background:#fff;border:1px solid #e8ebf2;border-radius:16px}
-.stat .kotak{display:flex;gap:16px;align-items:center;min-height:112px;padding:20px}
-.stat .kotak>div{min-width:0}
-.stat .kotak label,.stat .kotak small{display:block}
-.ikon{width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:2rem}
-.stat b{display:block;font-size:1.6rem}
-.stat small{color:#59688f;line-height:1.4}
+.produk-terbaru{margin:0 0 24px;overflow:hidden}
+.produk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px}
+.produk-item{min-width:0;overflow:hidden;border:1px solid #e8ebf2;border-radius:14px;background:#fff}
+.produk-item img{display:block;width:100%;height:150px;object-fit:cover;background:#eef4ff}
+.produk-item__isi{padding:12px}
+.produk-item__kategori{color:#59688f;font-size:.75rem;font-weight:600}
+.produk-item h3{margin:5px 0;color:#0d2a6e;font-size:1rem}
+.produk-item p{margin:0 0 8px;color:#59688f;font-size:.8rem}
+.produk-item__bawah{display:flex;justify-content:space-between;gap:8px;color:#16449e;font-weight:700}
+.produk-item__stok{color:#59688f;font-size:.75rem;font-weight:500}
+.produk-belum-ada{padding:28px 20px;text-align:center;color:#59688f;border-top:1px solid #e8ebf2}
 .bawah{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:20px}
 .judul{display:flex;justify-content:space-between;padding:18px 24px;font-weight:600}
 .baris{display:grid;grid-template-columns:80px 1fr auto 100px;gap:18px;align-items:center;padding:10px 24px;border-top:1px solid #e8ebf2;font-size:.9rem}
@@ -59,22 +57,20 @@ h1{margin:0;font-size:2.3rem}
 .promo p{max-width:55%}
 .promo .btn{background:#fff;color:#0d2a6e}
 .buka{display:none}
-@media(max-width:1200px){.stat{grid-template-columns:repeat(2,minmax(0,1fr))}.bawah{grid-template-columns:1fr}.promo{min-height:260px}}
+@media(max-width:1200px){.produk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bawah{grid-template-columns:1fr}.promo{min-height:260px}}
 @media(max-width:800px){
   body{display:block}
   .buka{display:block;background:none;border:0;font-size:1.8rem;color:#0d2a6e;padding:10px 16px}
   aside{display:none;width:100%;height:auto;position:static}aside.tampil{display:block}
   main{padding:16px}.atas{align-items:flex-start}.atas>div:last-child b{display:none}
   h1{font-size:1.8rem}.hero{min-height:220px}.hero div{padding:24px}.hero img{display:none}
-  .stat{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-  .stat .kotak{gap:10px;padding:14px}.ikon{width:58px;height:58px;font-size:1.5rem}.stat b{font-size:1.35rem}
+  .produk-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
+  .produk-item img{height:130px}
   .judul{padding:16px}.judul a{font-size:.82rem}
   .promo{min-height:220px;padding:28px 24px}
   .baris{grid-template-columns:60px 1fr auto;padding:10px}.baris img{width:60px}.baris .waktu{display:none}
 }
 @media(max-width:520px){
-  .stat{grid-template-columns:1fr}
-  .stat .kotak{min-height:96px}
   .promo{background-size:auto 85%}
   .promo h2,.promo p{max-width:70%}
 }
@@ -104,11 +100,32 @@ h1{margin:0;font-size:2.3rem}
         </div>
         <img src="<?= base_url('assets/dashboard/hero.jpg') ?>" alt="Minuman, burger, dan keripik">
     </section>
-    <section class="stat">
-        <?php foreach ($statistik as [$ikon, $warna, $label, $nilai, $ket]) : ?>
-            <div class="kotak"><span class="ikon" style="background:<?= $warna ?>"><?= $ikon ?></span><div><?= $label ?><b><?= $nilai ?></b><small><?= $ket ?></small></div></div>
-        <?php endforeach ?>
-    </section>
+        <section class="kotak produk-terbaru" aria-labelledby="produk-terbaru-title">
+            <div class="judul">
+                <span id="produk-terbaru-title">🍽️ Produk Terbaru</span>
+                <a href="<?= site_url('toko') ?>">Lihat Semua →</a>
+            </div>
+            <?php if ($produkTersedia !== []) : ?>
+                <div class="produk-grid">
+                    <?php foreach ($produkTersedia as $produk) : ?>
+                        <article class="produk-item">
+                            <img src="<?= esc(base_url($produk['image']), 'attr') ?>" alt="<?= esc($produk['name'], 'attr') ?>">
+                            <div class="produk-item__isi">
+                                <span class="produk-item__kategori"><?= esc($produk['category']) ?></span>
+                                <h3><?= esc($produk['name']) ?></h3>
+                                <p><?= esc((string) ($produk['description'] ?? '')) ?></p>
+                                <div class="produk-item__bawah">
+                                    <span>Rp<?= number_format((float) $produk['price'], 0, ',', '.') ?></span>
+                                    <span class="produk-item__stok">Stok <?= number_format((int) $produk['stock'], 0, ',', '.') ?></span>
+                                </div>
+                            </div>
+                        </article>
+                    <?php endforeach ?>
+                </div>
+            <?php else : ?>
+                <div class="produk-belum-ada">Belum ada produk yang tersedia. Produk akan tampil setelah produk dan toko penjual disetujui admin.</div>
+            <?php endif ?>
+        </section>
     <section class="bawah">
         <div class="kotak">
             <div class="judul"><span>🛒 Pesanan Terbaru</span><a href="<?= site_url('riwayat') ?>">Lihat Semua →</a></div>

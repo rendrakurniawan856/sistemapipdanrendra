@@ -10,20 +10,9 @@ class Toko extends BaseController
 {
     public function index()
     {
-        $produk = (new ProductModel())
-            ->select('products.*')
-            ->join('users', 'users.id = products.seller_id')
-            ->where('users.seller_approved', 1)
-            ->where('products.product_approved', ProductModel::APPROVAL_APPROVED)
-            ->where('products.stock >', 0)
-            ->orderBy('products.created_at', 'DESC')
-            ->findAll();
-        $produk = array_values(array_filter(
-            $produk,
-            static fn (array $product): bool => ! ProductModerationPolicy::isProhibited($product)
-        ));
-
-        return view('toko', ['produk' => $produk]);
+        return view('toko', [
+            'produk' => (new ProductModel())->publishedForBuyers(),
+        ]);
     }
 
     public function adminIndex()

@@ -43,23 +43,21 @@
                     <table class="seller-products-table">
                         <thead>
                         <tr>
-                            <th>No</th>
-                            <th>Gambar</th>
-                            <th>Nama Produk</th>
-                            <th>Deskripsi</th>
-                            <th>Harga</th>
-                            <th>Jumlah Stok</th>
-                            <th>Kategori</th>
-                            <th>Status Stok</th>
-                            <th>Persetujuan</th>
-                            <th>Aksi</th>
+                            <th scope="col">Gambar</th>
+                            <th scope="col">Nama Produk</th>
+                            <th scope="col">Deskripsi</th>
+                            <th scope="col">Harga</th>
+                            <th scope="col">Jumlah Stok</th>
+                            <th scope="col">Kategori</th>
+                            <th scope="col">Status Stok</th>
+                            <th scope="col">Persetujuan</th>
+                            <th scope="col">Aksi</th>
                         </tr>
                         </thead>
                         <tbody>
                         <?php if (! empty($products)) : ?>
-                            <?php foreach ($products as $index => $product) : ?>
+                            <?php foreach ($products as $product) : ?>
                                 <tr>
-                                    <td><?= $index + 1 ?></td>
                                     <td><img class="seller-product-thumb" src="<?= esc(base_url($product['image']), 'attr') ?>" alt="<?= esc($product['name'], 'attr') ?>"></td>
                                     <td><?= esc($product['name']) ?></td>
                                     <td><span class="seller-product-description" title="<?= esc((string) ($product['description'] ?? ''), 'attr') ?>"><?= esc(trim((string) ($product['description'] ?? '')) ?: 'Belum ada deskripsi.') ?></span></td>
@@ -90,7 +88,7 @@
                             <?php endforeach; ?>
                         <?php else : ?>
                         <tr>
-                            <td colspan="10">
+                            <td colspan="9">
                                 <div class="seller-list-empty">
                                     <svg viewBox="0 0 80 80" aria-hidden="true"><path d="m40 8 31 15-31 16L9 23 40 8Zm-31 24 31 16v28L9 60V32Zm62 0L40 48v28l31-16V32Z"/></svg>
                                     <strong>Belum ada produk.</strong>

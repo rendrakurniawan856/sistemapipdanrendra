@@ -16,6 +16,14 @@ class Profil extends BaseController
             return redirect()->to('login');
         }
 
+        if (strtolower((string) session('role')) === 'admin') {
+            return view('admin/settings', [
+                'user' => $user,
+                'adminName' => session()->get('nama_lengkap') ?: 'Admin',
+                'activeMenu' => 'settings',
+            ]);
+        }
+
         return view('profil', ['user' => $user, 'daftarKelas' => self::KELAS]);
     }
 
@@ -25,8 +33,10 @@ class Profil extends BaseController
             'nama_lengkap' => 'required|max_length[100]',
             'email'        => 'permit_empty|valid_email|max_length[100]',
             'no_hp'        => 'permit_empty|regex_match[/^[0-9+]{8,15}$/]',
-            'kelas'        => 'permit_empty|in_list[' . implode(',', self::KELAS) . ']',
         ];
+        if (strtolower((string) session('role')) !== 'admin') {
+            $rules['kelas'] = 'permit_empty|in_list[' . implode(',', self::KELAS) . ']';
+        }
 
         if (! $this->validate($rules)) {
             return redirect()->to('profil')->withInput()->with('error', implode(' ', $this->validator->getErrors()));

@@ -19,6 +19,9 @@ $routes->get('/logout', 'Auth::logout');
 
 $routes->get('/dashboard', 'Dashboard::index', ['filter' => 'auth']);
 $routes->get('/admin/dashboard', 'AdminDashboard::index', ['filter' => 'admin']);
+$routes->get('/admin/users', 'AdminDashboard::users', ['filter' => 'admin']);
+$routes->get('/admin/reports', 'AdminDashboard::reports', ['filter' => 'admin']);
+$routes->get('/admin/settings', 'Profil::index', ['filter' => 'admin']);
 $routes->post('/admin/sellers/(:num)/approve', 'AdminDashboard::approveSeller/$1', ['filter' => 'admin']);
 $routes->post('/admin/sellers/(:num)/reject', 'AdminDashboard::rejectSeller/$1', ['filter' => 'admin']);
 $routes->get('/admin/products', 'Toko::adminProducts', ['filter' => 'admin']);

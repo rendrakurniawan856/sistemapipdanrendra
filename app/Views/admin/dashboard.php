@@ -33,7 +33,7 @@
                     <span class="stat-icon stat-icon--blue">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-1.5-6h-15L3 10Zm2 0v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg>
                     </span>
-                    <div class="stat-copy"><strong>0</strong><span>Total Toko</span></div>
+                    <div class="stat-copy"><strong><?= number_format((int) ($sellerCount ?? 0), 0, ',', '.') ?></strong><span>Total Toko</span></div>
                 </article>
                 <article class="stat-card">
                     <span class="stat-icon stat-icon--blue">
@@ -45,7 +45,7 @@
                     <span class="stat-icon stat-icon--blue">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5M12 12v9"/></svg>
                     </span>
-                    <div class="stat-copy"><strong>0</strong><span>Total Produk</span></div>
+                    <div class="stat-copy"><strong><?= number_format((int) ($productCount ?? 0), 0, ',', '.') ?></strong><span>Total Produk</span></div>
                 </article>
             </section>
 
