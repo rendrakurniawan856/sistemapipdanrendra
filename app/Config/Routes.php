@@ -6,7 +6,7 @@ use CodeIgniter\Router\RouteCollection;
 
 
 $routes->get('/', 'Home::index');
-$routes->get('/toko', static fn () => view('toko'));
+$routes->get('/toko', 'Toko::index');
 $routes->get('/riwayat', static fn () => view('riwayat'));
 $routes->get('/tentang', static fn () => view('tentang'));
 
@@ -18,7 +18,11 @@ $routes->post('/register/process', 'Auth::registerProcess');
 $routes->get('/logout', 'Auth::logout');
 
 $routes->get('/dashboard', 'Dashboard::index', ['filter' => 'auth']);
+$routes->get('/admin/dashboard', 'AdminDashboard::index', ['filter' => 'admin']);
+$routes->post('/admin/sellers/(:num)/approve', 'AdminDashboard::approveSeller/$1', ['filter' => 'admin']);
+$routes->post('/admin/products/(:num)/approve', 'Toko::approveProduct/$1', ['filter' => 'admin']);
 $routes->get('/admin/toko', 'Toko::index', ['filter' => 'admin']);
+$routes->get('/seller/pending', 'SellerDashboard::pending', ['filter' => 'auth']);
 $routes->get('/seller/dashboard', 'SellerDashboard::index', ['filter' => 'auth']);
 $routes->get('/seller/profile', 'SellerDashboard::profile', ['filter' => 'auth']);
 $routes->post('/seller/profile', 'SellerDashboard::updateProfile', ['filter' => 'auth']);

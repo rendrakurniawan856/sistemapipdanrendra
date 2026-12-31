@@ -16,6 +16,7 @@ class ProductModel extends Model
         'category',
         'description',
         'image',
+        'product_approved',
     ];
 
     protected $useTimestamps = true;

@@ -739,6 +739,9 @@ a { color: inherit; text-decoration: none; }
 .seller-category { color: #0b50ae; background: #dceaff; }
 .seller-stock.is-available { color: #15803d; background: #dcfce7; }
 .seller-stock.is-empty { color: #b91c1c; background: #fee2e2; }
+.seller-approval { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.seller-approval.is-approved { color: #15803d; background: #dcfce7; }
+.seller-approval.is-pending { color: #9a5b00; background: #fff1cc; }
 
 .seller-profile-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .seller-profile-heading .seller-heading { margin: 0 0 14px; }

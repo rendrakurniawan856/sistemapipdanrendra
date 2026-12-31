@@ -23,35 +23,63 @@
             <div class="store-title">
                 <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 20 8 6h32l4 14v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1-6-6v-4Zm6 10v12h28V30M19 42V31h10v11"/></svg>
                 <div>
-                    <h1>Kelola Toko</h1>
-                    <p>Kelola data toko yang terdaftar di SakuJajan</p>
+                    <h1>Persetujuan Barang</h1>
+                    <p>Tinjau dan setujui barang dagangan dari penjual</p>
                 </div>
             </div>
 
             <div class="store-divider"></div>
+            <?php if (session('success')) : ?>
+                <p class="approval-notice" role="status"><?= esc(session('success')) ?></p>
+            <?php endif ?>
 
-            <section class="panel store-panel" aria-label="Daftar toko">
+            <section class="panel store-panel" aria-label="Barang dagangan yang menunggu persetujuan">
                 <div class="table-wrap">
-                    <table class="store-table">
+                    <table class="store-table products-approval-table">
                         <thead>
                         <tr>
-                            <th scope="col">ID Toko</th>
-                            <th scope="col">Nama Toko</th>
-                            <th scope="col">Pemilik</th>
-                            <th scope="col">Status</th>
-                            <th scope="col">Tanggal</th>
-                            <th scope="col">Aksi</th>
+                            <th scope="col">Gambar</th>
+                            <th scope="col">Nama Barang</th>
+                            <th scope="col">Penjual</th>
+                            <th scope="col">Kategori</th>
+                            <th scope="col">Harga</th>
+                            <th scope="col">Stok</th>
+                            <th scope="col">Diajukan</th>
+                            <th scope="col">Tindakan</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <tr>
-                            <td colspan="6">
-                                <div class="store-empty">
-                                    <svg viewBox="0 0 100 80" aria-hidden="true"><path d="M8 29 17 7h66l9 22v8a11 11 0 0 1-11 11 11 11 0 0 1-11-11 11 11 0 0 1-11 11 11 11 0 0 1-11-11 11 11 0 0 1-11 11 11 11 0 0 1-11-11 11 11 0 0 1-11 11A11 11 0 0 1 4 37v-8Zm10 19v27h54V48M38 75V54h22v21M77 51h9v24h-9"/></svg>
-                                    <strong>Tidak ada data toko.</strong>
-                                </div>
-                            </td>
-                        </tr>
+                        <?php if (! empty($pendingProducts)) : ?>
+                            <?php foreach ($pendingProducts as $product) : ?>
+                                <tr>
+                                    <td><img class="approval-product-thumb" src="<?= esc(base_url($product['image']), 'attr') ?>" alt="<?= esc($product['name'], 'attr') ?>"></td>
+                                    <td>
+                                        <strong><?= esc($product['name']) ?></strong>
+                                        <small><?= esc(trim((string) ($product['description'] ?? '')) ?: 'Tanpa deskripsi') ?></small>
+                                    </td>
+                                    <td><?= esc($product['seller_name']) ?></td>
+                                    <td><?= esc($product['category']) ?></td>
+                                    <td>Rp<?= number_format((float) $product['price'], 0, ',', '.') ?></td>
+                                    <td><?= number_format((int) $product['stock'], 0, ',', '.') ?></td>
+                                    <td><?= empty($product['created_at']) ? '-' : date('d-m-Y', strtotime($product['created_at'])) ?></td>
+                                    <td>
+                                        <form method="post" action="<?= site_url('admin/products/' . $product['id'] . '/approve') ?>">
+                                            <?= csrf_field() ?>
+                                            <button class="approval-button" type="submit">Setujui</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach ?>
+                        <?php else : ?>
+                            <tr>
+                                <td colspan="8">
+                                    <div class="store-empty">
+                                        <svg viewBox="0 0 100 80" aria-hidden="true"><path d="m40 8 31 15-31 16L9 23 40 8Zm-31 24 31 16v28L9 60V32Zm62 0L40 48v28l31-16V32Z"/></svg>
+                                        <strong>Tidak ada barang yang menunggu persetujuan.</strong>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endif ?>
                         </tbody>
                     </table>
                 </div>

@@ -198,6 +198,14 @@ td { height: 137px; padding: 0; }
 .empty-state svg { width: 47px; height: 47px; fill: none; stroke: #8db9f5; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
 .empty-state strong { font-size: 17px; }
 
+.approval-panel { margin-bottom: 20px; }
+.approval-notice { margin: 0 0 18px; padding: 12px 16px; border-radius: 8px; background: #e4f7ed; color: #17653f; }
+.approval-table td { height: auto; padding: 12px 14px; border-top: 1px solid var(--admin-line); }
+.approval-table tr:first-child td { border-top: 0; }
+.approval-button { border: 0; border-radius: 20px; padding: 8px 18px; background: #16794b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.approval-button:hover { background: #11643d; }
+.approval-empty { text-align: center; color: #566783; }
+
 .users-panel { width: min(100%, 540px); scroll-margin-top: 18px; }
 .users-summary { display: flex; align-items: center; justify-content: space-between; min-height: 83px; padding: 8px 16px; color: var(--admin-navy); }
 .users-summary > div { display: grid; }
@@ -239,6 +247,13 @@ td { height: 137px; padding: 0; }
 .store-table { min-width: 690px; }
 .store-table th { height: 55px; text-align: center; font-size: 15px; }
 .store-table td { height: 248px; }
+.products-approval-table { min-width: 900px; }
+.products-approval-table td { height: auto; padding: 10px 12px; border-top: 1px solid var(--admin-line); vertical-align: middle; }
+.products-approval-table tr:first-child td { border-top: 0; }
+.products-approval-table td strong,
+.products-approval-table td small { display: block; max-width: 230px; }
+.products-approval-table td small { margin-top: 4px; color: #64728d; font-size: 11px; }
+.approval-product-thumb { width: 64px; height: 56px; display: block; object-fit: cover; border-radius: 8px; background: #e7eef9; }
 .store-empty { display: grid; justify-items: center; gap: 8px; padding: 18px; color: var(--admin-navy); }
 .store-empty svg { width: 120px; height: 96px; fill: #8db9f5; }
 .store-empty strong { font-size: 22px; }

@@ -24,7 +24,7 @@ class Profil extends BaseController
         $rules = [
             'nama_lengkap' => 'required|max_length[100]',
             'email'        => 'permit_empty|valid_email|max_length[100]',
-            'no_telepon'   => 'permit_empty|regex_match[/^[0-9+]{8,15}$/]',
+            'no_hp'        => 'permit_empty|regex_match[/^[0-9+]{8,15}$/]',
             'kelas'        => 'permit_empty|in_list[' . implode(',', self::KELAS) . ']',
         ];
 

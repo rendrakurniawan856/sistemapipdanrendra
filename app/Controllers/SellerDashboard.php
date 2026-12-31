@@ -7,6 +7,27 @@ use App\Models\UserModel;
 
 class SellerDashboard extends BaseController
 {
+    public function pending()
+    {
+        $role = strtolower((string) session()->get('role'));
+        if (! in_array($role, ['penjual', 'seller'], true)) {
+            return redirect()->to('/dashboard');
+        }
+
+        $user = (new UserModel())->find(session()->get('id'));
+        if (! $user) {
+            session()->destroy();
+            return redirect()->to('/login');
+        }
+
+        if ((int) ($user['seller_approved'] ?? 0) === 1) {
+            session()->set('seller_approved', 1);
+            return redirect()->to('/seller/dashboard');
+        }
+
+        return view('seller/pending_approval', ['sellerName' => $user['nama_lengkap']]);
+    }
+
     public function index()
     {
         return $this->renderSellerPage('seller/dashboard', 'dashboard');
@@ -181,7 +202,7 @@ class SellerDashboard extends BaseController
             throw new \RuntimeException('Produk gagal disimpan ke database.');
         }
 
-        return redirect()->to('/seller/products')->with('success', 'Produk berhasil ditambahkan.');
+        return redirect()->to('/seller/products')->with('success', 'Produk berhasil ditambahkan dan menunggu persetujuan admin.');
     }
 
     public function updateProduct(int $productId)
@@ -200,6 +221,7 @@ class SellerDashboard extends BaseController
         }
 
         $data = $this->productData();
+        $data['product_approved'] = 0;
         $newImagePath = null;
         if ($hasNewImage) {
             $newImagePath = $this->saveProductImage($image);
@@ -215,7 +237,7 @@ class SellerDashboard extends BaseController
             $this->removeProductImage($product['image']);
         }
 
-        return redirect()->to('/seller/products')->with('success', 'Produk berhasil diperbarui.');
+        return redirect()->to('/seller/products')->with('success', 'Produk berhasil diperbarui dan menunggu persetujuan admin.');
     }
 
     public function deleteProduct(int $productId)
@@ -330,9 +352,9 @@ class SellerDashboard extends BaseController
 
         if (! in_array($role, ['penjual', 'seller'], true)) {
             if ($role === 'admin') {
-                return redirect()->to('/dashboard');
+                return redirect()->to('/admin/dashboard');
             }
-            return redirect()->to('/');
+            return redirect()->to('/dashboard');
         }
 
         $user = (new UserModel())->find(session()->get('id'));
@@ -340,6 +362,13 @@ class SellerDashboard extends BaseController
             session()->destroy();
             return redirect()->to('/login');
         }
+
+        if ((int) ($user['seller_approved'] ?? 0) !== 1) {
+            session()->set('seller_approved', 0);
+            return redirect()->to('/seller/pending');
+        }
+
+        session()->set('seller_approved', 1);
 
         return [
             'sellerName'  => $user['nama_lengkap'] ?: 'Penjual',

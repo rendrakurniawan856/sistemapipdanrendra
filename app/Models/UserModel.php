@@ -6,5 +6,5 @@ use CodeIgniter\Model;
 class UserModel extends Model
 {
     protected $table         = 'users';
-    protected $allowedFields = ['username', 'password', 'nama_lengkap', 'role', 'email', 'no_telepon', 'kelas'];
+    protected $allowedFields = ['username', 'password', 'nama_lengkap', 'role', 'email', 'no_hp', 'no_telepon', 'kelas', 'seller_approved'];
 }

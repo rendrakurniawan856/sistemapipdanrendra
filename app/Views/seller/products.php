@@ -48,9 +48,10 @@
                             <th>Nama Produk</th>
                             <th>Deskripsi</th>
                             <th>Harga</th>
-                            <th>Stok</th>
+                            <th>Jumlah Stok</th>
                             <th>Kategori</th>
-                            <th>Status</th>
+                            <th>Status Stok</th>
+                            <th>Persetujuan</th>
                             <th>Aksi</th>
                         </tr>
                         </thead>
@@ -66,6 +67,7 @@
                                     <td><?= number_format((int) $product['stock'], 0, ',', '.') ?></td>
                                     <td><span class="seller-category"><?= esc($product['category']) ?></span></td>
                                     <td><span class="seller-stock <?= (int) $product['stock'] > 0 ? 'is-available' : 'is-empty' ?>"><?= (int) $product['stock'] > 0 ? 'Tersedia' : 'Habis' ?></span></td>
+                                    <td><span class="seller-approval <?= (int) ($product['product_approved'] ?? 0) === 1 ? 'is-approved' : 'is-pending' ?>"><?= (int) ($product['product_approved'] ?? 0) === 1 ? 'Disetujui' : 'Menunggu admin' ?></span></td>
                                     <td>
                                         <div class="seller-product-actions">
                                             <a class="seller-product-edit" href="<?= site_url('seller/products/' . $product['id'] . '/edit') ?>">Edit</a>
@@ -79,7 +81,7 @@
                             <?php endforeach; ?>
                         <?php else : ?>
                         <tr>
-                            <td colspan="9">
+                            <td colspan="10">
                                 <div class="seller-list-empty">
                                     <svg viewBox="0 0 80 80" aria-hidden="true"><path d="m40 8 31 15-31 16L9 23 40 8Zm-31 24 31 16v28L9 60V32Zm62 0L40 48v28l31-16V32Z"/></svg>
                                     <strong>Belum ada produk.</strong>

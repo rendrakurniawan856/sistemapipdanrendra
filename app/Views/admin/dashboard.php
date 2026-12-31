@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard Admin - Jastip-in</title>
+    <title>Dashboard Admin - SakuJajan</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="<?= base_url('assets/admin.css') ?>">
 </head>
@@ -24,6 +24,9 @@
                 <h1>Dashboard</h1>
                 <p>Selamat datang, <?= esc($adminName ?? 'Admin') ?>!</p>
             </div>
+            <?php if (session('success')) : ?>
+                <p class="approval-notice" role="status"><?= esc(session('success')) ?></p>
+            <?php endif ?>
 
             <section class="stats-grid" aria-label="Ringkasan">
                 <article class="stat-card">
@@ -44,6 +47,45 @@
                     </span>
                     <div class="stat-copy"><strong>0</strong><span>Total Produk</span></div>
                 </article>
+            </section>
+
+            <section class="panel approval-panel" id="persetujuan-penjual" aria-labelledby="approval-title">
+                <div class="panel__heading">
+                    <h2 id="approval-title">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M18 5l2 2 3-3"/></svg>
+                        Persetujuan Penjual
+                    </h2>
+                    <span class="panel__action"><?= count($pendingSellers ?? []) ?> menunggu</span>
+                </div>
+                <div class="table-wrap">
+                    <table class="approval-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Nama Penjual</th>
+                            <th scope="col">Username</th>
+                            <th scope="col">Tindakan</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php if (! empty($pendingSellers)) : ?>
+                            <?php foreach ($pendingSellers as $seller) : ?>
+                                <tr>
+                                    <td><?= esc($seller['nama_lengkap']) ?></td>
+                                    <td><?= esc($seller['username']) ?></td>
+                                    <td>
+                                        <form method="post" action="<?= site_url('admin/sellers/' . $seller['id'] . '/approve') ?>">
+                                            <?= csrf_field() ?>
+                                            <button class="approval-button" type="submit">Setujui</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach ?>
+                        <?php else : ?>
+                            <tr><td class="approval-empty" colspan="3">Tidak ada akun penjual yang menunggu persetujuan.</td></tr>
+                        <?php endif ?>
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
             <section class="panel orders-panel" id="pesanan-terbaru" aria-labelledby="orders-title">

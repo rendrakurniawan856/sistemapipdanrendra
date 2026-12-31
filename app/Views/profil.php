@@ -78,8 +78,8 @@ h2+p{margin:2px 0 18px;padding-bottom:16px;border-bottom:1px solid #e8ebf2;color
                 <h2><?= esc($user['nama_lengkap']) ?></h2>
                 <span class="label"><?= esc(ucfirst($user['role'])) ?></span>
                 <dl>
-                    <dt>✉️ Email</dt><dd><?= esc($user['email'] ?: '-') ?></dd>
-                    <dt>📞 No. Telepon</dt><dd><?= esc($user['no_telepon'] ?: '-') ?></dd>
+                    <dt>✉️ Email</dt><dd><?= esc($user['email'] ?? '-') ?></dd>
+                    <dt>📞 No. Telepon</dt><dd><?= esc($user['no_hp'] ?? $user['no_telepon'] ?? '-') ?></dd>
                     <dt>📅 Bergabung Sejak</dt><dd><?= empty($user['created_at']) ? '-' : date('d-m-Y', strtotime($user['created_at'])) ?></dd>
                 </dl>
             </section>
@@ -91,13 +91,13 @@ h2+p{margin:2px 0 18px;padding-bottom:16px;border-bottom:1px solid #e8ebf2;color
             <form class="kotak" method="post" action="<?= site_url('profil/update') ?>">
                 <?= csrf_field() ?>
                 <h2>👤 Edit Profil</h2><p>Perbarui informasi pribadi kamu.</p>
-                <?php foreach (['nama_lengkap' => ['Nama Lengkap', 'text'], 'email' => ['Email', 'email'], 'no_telepon' => ['No. Telepon', 'tel']] as $k => [$label, $tipe]) : ?>
+                <?php foreach (['nama_lengkap' => ['Nama Lengkap', 'text'], 'email' => ['Email', 'email'], 'no_hp' => ['No. Telepon', 'tel']] as $k => [$label, $tipe]) : ?>
                     <div class="baris"><label for="<?= $k ?>"><?= $label ?></label><span class="isian"><input id="<?= $k ?>" name="<?= $k ?>" type="<?= $tipe ?>" value="<?= $nilai($k) ?>"></span></div>
                 <?php endforeach ?>
                 <div class="baris"><label for="kelas">Kelas</label><span class="isian"><select id="kelas" name="kelas">
                     <option value="">Pilih kelas</option>
                     <?php foreach ($daftarKelas as $kelas) : ?>
-                        <option <?= (old('kelas') ?? $user['kelas']) === $kelas ? 'selected' : '' ?>><?= $kelas ?></option>
+                        <option <?= (old('kelas') ?? ($user['kelas'] ?? '')) === $kelas ? 'selected' : '' ?>><?= $kelas ?></option>
                     <?php endforeach ?>
                 </select></span></div>
                 <button class="simpan">Simpan Perubahan</button>

@@ -3,7 +3,7 @@ $activeMenu = $activeMenu ?? '';
 $adminName  = $adminName ?? 'Admin';
 ?>
 <aside class="sidebar">
-    <a class="brand" href="<?= site_url('dashboard') ?>" aria-label="SakuJajan dashboard">
+    <a class="brand" href="<?= site_url('admin/dashboard') ?>" aria-label="SakuJajan dashboard admin">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V7a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H5.9a1 1 0 0 1-1-.9l-1.1-11a1 1 0 0 1 1-1.1H7Zm2 0h6V7a3 3 0 0 0-6 0v1Z"/></svg>
         <span>SakuJajan</span>
     </a>
@@ -19,7 +19,7 @@ $adminName  = $adminName ?? 'Admin';
     </div>
 
     <nav class="sidebar__nav" aria-label="Menu admin">
-        <a class="nav-link <?= $activeMenu === 'dashboard' ? 'is-active' : '' ?>" href="<?= site_url('dashboard') ?>" <?= $activeMenu === 'dashboard' ? 'aria-current="page"' : '' ?>>
+        <a class="nav-link <?= $activeMenu === 'dashboard' ? 'is-active' : '' ?>" href="<?= site_url('admin/dashboard') ?>" <?= $activeMenu === 'dashboard' ? 'aria-current="page"' : '' ?>>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>
             <span>Dashboard</span>
         </a>
@@ -27,7 +27,7 @@ $adminName  = $adminName ?? 'Admin';
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-1.5-6h-15L3 10Zm2 0v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg>
             <span>Toko</span>
         </a>
-        <a class="nav-link" href="<?= site_url('dashboard') ?>#pengguna-aktif">
+        <a class="nav-link" href="<?= site_url('admin/dashboard') ?>#pengguna-aktif">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1H3Zm13-9a3 3 0 1 0-1-5.8M18 14a5 5 0 0 1 3 4.6V20h-3"/></svg>
             <span>Pengguna</span>
         </a>

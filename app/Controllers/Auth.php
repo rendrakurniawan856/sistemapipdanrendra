@@ -7,7 +7,11 @@ class Auth extends BaseController
 {
     public function index()
     {
-        return session('logged_in') ? redirect()->to('dashboard') : view('login');
+        if (! session('logged_in')) {
+            return view('login');
+        }
+
+        return $this->redirectByRole();
     }
 
     public function loginProcess()
@@ -19,14 +23,20 @@ class Auth extends BaseController
         }
 
         session()->regenerate();
-        session()->set(['id' => $user['id'], 'nama_lengkap' => $user['nama_lengkap'], 'role' => $user['role'], 'logged_in' => true]);
+        session()->set([
+            'id'              => $user['id'],
+            'nama_lengkap'    => $user['nama_lengkap'],
+            'role'            => $user['role'],
+            'seller_approved' => (int) ($user['seller_approved'] ?? 0),
+            'logged_in'       => true,
+        ]);
 
-        return redirect()->to('dashboard');
+        return $this->redirectByRole();
     }
 
     public function register()
     {
-        return session('logged_in') ? redirect()->to('dashboard') : view('register');
+        return session('logged_in') ? $this->redirectByRole() : view('register');
     }
 
     public function registerProcess()
@@ -49,6 +59,9 @@ class Auth extends BaseController
             'role'         => $this->request->getPost('role'),
             'password'     => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
         ];
+        if ($data['role'] === 'penjual') {
+            $data['seller_approved'] = 0;
+        }
 
         $id = (new UserModel())->insert($data);
 
@@ -61,15 +74,35 @@ class Auth extends BaseController
             'id'           => $id,
             'nama_lengkap' => $data['nama_lengkap'],
             'role'         => $data['role'],
+            'seller_approved' => 0,
             'logged_in'    => true,
         ]);
 
-        return redirect()->to('dashboard');
+        return $this->redirectByRole();
     }
 
     public function logout()
     {
         session()->destroy();
         return redirect()->to('login');
+    }
+
+    private function redirectByRole()
+    {
+        $role = strtolower((string) session()->get('role'));
+
+        if ($role === 'admin') {
+            return redirect()->to('/admin/dashboard');
+        }
+
+        if (in_array($role, ['penjual', 'seller'], true)) {
+            if ((int) session()->get('seller_approved') !== 1) {
+                return redirect()->to('/seller/pending');
+            }
+
+            return redirect()->to('/seller/dashboard');
+        }
+
+        return redirect()->to('/dashboard');
     }
 }
