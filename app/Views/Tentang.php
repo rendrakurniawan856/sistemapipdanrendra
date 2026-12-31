@@ -2,7 +2,7 @@
 $fitur = [
     ['⚡', 'Praktis & Cepat', 'Pesan dengan mudah, tanpa ribet.'],
     ['🛡️', 'Aman & Terpercaya', 'Transaksi aman dengan sistem yang terpercaya.'],
-    ['👥', 'Untuk Semua Siswa', 'Nikmati layanan jastip untuk seluruh warga sekolah.'],
+    ['👥', 'Untuk Semua Siswa', 'Nikmati layanan SakuJajan untuk seluruh warga sekolah.'],
 ];
 ?>
 <!DOCTYPE html>
@@ -10,7 +10,7 @@ $fitur = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tentang - Jastip-in</title>
+<title>Tentang - SakuJajan</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 :root{--biru:#0d2f6e;--muda:#d6e4fd;--garis:#e8ebf2}
@@ -46,15 +46,15 @@ h1{font-size:clamp(2.2rem,4vw,3.8rem);margin:14px 0}
     <section class="hero">
         <div>
             <span class="label">Tentang Kami</span>
-            <h1>Tentang Jastip-in</h1>
-            <p>Jastip-in memudahkan warga sekolah memesan makanan dan barang di kantin dengan cara yang praktis, cepat, dan terpercaya.</p>
+            <h1>Tentang SakuJajan</h1>
+            <p>SakuJajan memudahkan warga sekolah memesan makanan dan barang di kantin dengan cara yang praktis, cepat, dan terpercaya.</p>
             <ul>
                 <li><b>Beli Sekarang</b> hanya saat jam istirahat. Di luar itu, pilih <b>Pre-order</b>.</li>
                 <li>Pesanan bisa dibatalkan dalam <b>30 detik</b> setelah dibuat.</li>
                 <li>Pesanan diambil di kantin, atau diantar kurir ke kelas.</li>
             </ul>
         </div>
-        <img src="<?= base_url('assets/tentang/ilustrasi.jpg') ?>" alt="Aplikasi Jastip-in dengan minuman, burger, dan keripik">
+        <img src="<?= base_url('img/Cheeseburger, Fries, and Boba Feast.png') ?>" alt="Ilustrasi SakuJajan dengan minuman, burger, kentang goreng, dan keripik">
     </section>
     <section class="fitur">
         <?php foreach ($fitur as [$ikon, $judul, $teks]) : ?>
