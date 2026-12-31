@@ -18,9 +18,15 @@
 </head>
 <body>
 <main>
-    <div class="icon" aria-hidden="true">⌛</div>
-    <h1>Menunggu Persetujuan Admin</h1>
-    <p>Halo <strong><?= esc($sellerName) ?></strong>, pendaftaran akun penjual kamu sedang ditinjau. Dashboard penjual akan terbuka setelah admin menyetujui akunmu.</p>
+    <?php if ((int) ($sellerApproved ?? 0) === 2) : ?>
+        <div class="icon" aria-hidden="true">✕</div>
+        <h1>Pendaftaran Penjual Ditolak</h1>
+        <p>Halo <strong><?= esc($sellerName) ?></strong>, permohonan akun penjual kamu ditolak oleh admin.</p>
+    <?php else : ?>
+        <div class="icon" aria-hidden="true">⌛</div>
+        <h1>Menunggu Persetujuan Admin</h1>
+        <p>Halo <strong><?= esc($sellerName) ?></strong>, pendaftaran akun penjual kamu sedang ditinjau. Dashboard penjual akan terbuka setelah admin menyetujui akunmu.</p>
+    <?php endif ?>
     <a href="<?= site_url('logout') ?>">Keluar</a>
 </main>
 </body>

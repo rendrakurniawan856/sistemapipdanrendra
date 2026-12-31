@@ -1,3 +1,4 @@
+<?php use App\Models\UserModel; ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -23,8 +24,8 @@
             <div class="store-title">
                 <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 20 8 6h32l4 14v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1-6-6v-4Zm6 10v12h28V30M19 42V31h10v11"/></svg>
                 <div>
-                    <h1>Persetujuan Barang</h1>
-                    <p>Tinjau dan setujui barang dagangan dari penjual</p>
+                    <h1>Kelola Toko</h1>
+                    <p>Lihat semua toko dan kelola statusnya</p>
                 </div>
             </div>
 
@@ -33,49 +34,66 @@
                 <p class="approval-notice" role="status"><?= esc(session('success')) ?></p>
             <?php endif ?>
 
-            <section class="panel store-panel" aria-label="Barang dagangan yang menunggu persetujuan">
+            <section class="panel store-panel" aria-label="Daftar toko">
+                <div class="panel__heading store-list-heading">
+                    <h2>Semua Toko</h2>
+                    <span class="panel__action"><?= number_format(count($sellers ?? []), 0, ',', '.') ?> toko</span>
+                </div>
                 <div class="table-wrap">
-                    <table class="store-table products-approval-table">
+                    <table class="store-table seller-approval-table">
                         <thead>
                         <tr>
-                            <th scope="col">Gambar</th>
-                            <th scope="col">Nama Barang</th>
-                            <th scope="col">Penjual</th>
-                            <th scope="col">Kategori</th>
-                            <th scope="col">Harga</th>
-                            <th scope="col">Stok</th>
-                            <th scope="col">Diajukan</th>
-                            <th scope="col">Tindakan</th>
+                            <th scope="col">ID Toko</th>
+                            <th scope="col">Nama Toko</th>
+                            <th scope="col">Pemilik</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Tanggal</th>
+                            <th scope="col">Aksi</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <?php if (! empty($pendingProducts)) : ?>
-                            <?php foreach ($pendingProducts as $product) : ?>
+                        <?php if (! empty($sellers)) : ?>
+                            <?php foreach ($sellers as $seller) : ?>
+                                <?php $sellerStatus = (int) ($seller['seller_approved'] ?? UserModel::SELLER_PENDING) ?>
                                 <tr>
-                                    <td><img class="approval-product-thumb" src="<?= esc(base_url($product['image']), 'attr') ?>" alt="<?= esc($product['name'], 'attr') ?>"></td>
+                                    <td>#TK-<?= str_pad((string) $seller['id'], 3, '0', STR_PAD_LEFT) ?></td>
                                     <td>
-                                        <strong><?= esc($product['name']) ?></strong>
-                                        <small><?= esc(trim((string) ($product['description'] ?? '')) ?: 'Tanpa deskripsi') ?></small>
+                                        <?php if (! empty($seller['photo'])) : ?>
+                                            <img class="store-thumb" src="<?= esc(base_url($seller['photo']), 'attr') ?>" alt="" aria-hidden="true">
+                                        <?php endif ?>
+                                        <?= esc($seller['username']) ?>
                                     </td>
-                                    <td><?= esc($product['seller_name']) ?></td>
-                                    <td><?= esc($product['category']) ?></td>
-                                    <td>Rp<?= number_format((float) $product['price'], 0, ',', '.') ?></td>
-                                    <td><?= number_format((int) $product['stock'], 0, ',', '.') ?></td>
-                                    <td><?= empty($product['created_at']) ? '-' : date('d-m-Y', strtotime($product['created_at'])) ?></td>
+                                    <td><?= esc($seller['nama_lengkap']) ?></td>
                                     <td>
-                                        <form method="post" action="<?= site_url('admin/products/' . $product['id'] . '/approve') ?>">
-                                            <?= csrf_field() ?>
-                                            <button class="approval-button" type="submit">Setujui</button>
-                                        </form>
+                                        <span class="store-status <?= $sellerStatus === UserModel::SELLER_APPROVED ? 'store-status--active' : ($sellerStatus === UserModel::SELLER_REJECTED ? 'store-status--inactive' : 'store-status--pending') ?>">
+                                            <?= $sellerStatus === UserModel::SELLER_APPROVED ? 'Aktif' : ($sellerStatus === UserModel::SELLER_REJECTED ? 'Nonaktif' : 'Menunggu') ?>
+                                        </span>
+                                    </td>
+                                    <td><?= empty($seller['created_at']) ? 'Belum tercatat' : date('d M Y, H:i', strtotime($seller['created_at'])) ?></td>
+                                    <td>
+                                        <div class="approval-actions">
+                                            <?php if ($sellerStatus !== UserModel::SELLER_APPROVED) : ?>
+                                                <form method="post" action="<?= site_url('admin/sellers/' . $seller['id'] . '/approve') ?>">
+                                                    <?= csrf_field() ?>
+                                                    <button class="approval-button" type="submit">Setujui</button>
+                                                </form>
+                                            <?php endif ?>
+                                            <?php if ($sellerStatus !== UserModel::SELLER_REJECTED) : ?>
+                                                <form method="post" action="<?= site_url('admin/sellers/' . $seller['id'] . '/reject') ?>">
+                                                    <?= csrf_field() ?>
+                                                    <button class="approval-reject-button" type="submit">Tolak</button>
+                                                </form>
+                                            <?php endif ?>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach ?>
                         <?php else : ?>
                             <tr>
-                                <td colspan="8">
+                                <td class="store-empty-cell" colspan="6">
                                     <div class="store-empty">
-                                        <svg viewBox="0 0 100 80" aria-hidden="true"><path d="m40 8 31 15-31 16L9 23 40 8Zm-31 24 31 16v28L9 60V32Zm62 0L40 48v28l31-16V32Z"/></svg>
-                                        <strong>Tidak ada barang yang menunggu persetujuan.</strong>
+                                        <svg viewBox="0 0 100 80" aria-hidden="true"><path d="M10 26h80l-7-17H17l-7 17Zm7 0v43h66V26M39 69V43h22v26M10 26a13 13 0 0 0 26 0 13 13 0 0 0 26 0 13 13 0 0 0 26 0"/></svg>
+                                        <strong>Tidak ada data toko.</strong>
                                     </div>
                                 </td>
                             </tr>
@@ -84,6 +102,7 @@
                     </table>
                 </div>
             </section>
+
         </main>
     </div>
 

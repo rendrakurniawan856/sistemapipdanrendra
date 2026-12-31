@@ -49,45 +49,6 @@
                 </article>
             </section>
 
-            <section class="panel approval-panel" id="persetujuan-penjual" aria-labelledby="approval-title">
-                <div class="panel__heading">
-                    <h2 id="approval-title">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M18 5l2 2 3-3"/></svg>
-                        Persetujuan Penjual
-                    </h2>
-                    <span class="panel__action"><?= count($pendingSellers ?? []) ?> menunggu</span>
-                </div>
-                <div class="table-wrap">
-                    <table class="approval-table">
-                        <thead>
-                        <tr>
-                            <th scope="col">Nama Penjual</th>
-                            <th scope="col">Username</th>
-                            <th scope="col">Tindakan</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <?php if (! empty($pendingSellers)) : ?>
-                            <?php foreach ($pendingSellers as $seller) : ?>
-                                <tr>
-                                    <td><?= esc($seller['nama_lengkap']) ?></td>
-                                    <td><?= esc($seller['username']) ?></td>
-                                    <td>
-                                        <form method="post" action="<?= site_url('admin/sellers/' . $seller['id'] . '/approve') ?>">
-                                            <?= csrf_field() ?>
-                                            <button class="approval-button" type="submit">Setujui</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            <?php endforeach ?>
-                        <?php else : ?>
-                            <tr><td class="approval-empty" colspan="3">Tidak ada akun penjual yang menunggu persetujuan.</td></tr>
-                        <?php endif ?>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
             <section class="panel orders-panel" id="pesanan-terbaru" aria-labelledby="orders-title">
                 <div class="panel__heading">
                     <h2 id="orders-title">

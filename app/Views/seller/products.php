@@ -67,7 +67,16 @@
                                     <td><?= number_format((int) $product['stock'], 0, ',', '.') ?></td>
                                     <td><span class="seller-category"><?= esc($product['category']) ?></span></td>
                                     <td><span class="seller-stock <?= (int) $product['stock'] > 0 ? 'is-available' : 'is-empty' ?>"><?= (int) $product['stock'] > 0 ? 'Tersedia' : 'Habis' ?></span></td>
-                                    <td><span class="seller-approval <?= (int) ($product['product_approved'] ?? 0) === 1 ? 'is-approved' : 'is-pending' ?>"><?= (int) ($product['product_approved'] ?? 0) === 1 ? 'Disetujui' : 'Menunggu admin' ?></span></td>
+                                    <?php
+                                    $approvalStatus = (int) ($product['product_approved'] ?? 0);
+                                    $approvalClass = $approvalStatus === \App\Models\ProductModel::APPROVAL_APPROVED
+                                        ? 'is-approved'
+                                        : ($approvalStatus === \App\Models\ProductModel::APPROVAL_REJECTED ? 'is-rejected' : 'is-pending');
+                                    $approvalLabel = $approvalStatus === \App\Models\ProductModel::APPROVAL_APPROVED
+                                        ? 'Disetujui'
+                                        : ($approvalStatus === \App\Models\ProductModel::APPROVAL_REJECTED ? 'Ditolak' : 'Menunggu admin');
+                                    ?>
+                                    <td><span class="seller-approval <?= $approvalClass ?>"><?= $approvalLabel ?></span></td>
                                     <td>
                                         <div class="seller-product-actions">
                                             <a class="seller-product-edit" href="<?= site_url('seller/products/' . $product['id'] . '/edit') ?>">Edit</a>

@@ -31,11 +31,10 @@ $adminName  = $adminName ?? 'Admin';
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1H3Zm13-9a3 3 0 1 0-1-5.8M18 14a5 5 0 0 1 3 4.6V20h-3"/></svg>
             <span>Pengguna</span>
         </a>
-        <span class="nav-link nav-link--disabled" aria-disabled="true" title="Segera hadir">
+        <a class="nav-link <?= $activeMenu === 'products' ? 'is-active' : '' ?>" href="<?= site_url('admin/products') ?>" <?= $activeMenu === 'products' ? 'aria-current="page"' : '' ?>>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5M12 12v9"/></svg>
             <span>Produk</span>
-            <small>Segera hadir</small>
-        </span>
+        </a>
         <span class="nav-link nav-link--disabled" aria-disabled="true" title="Segera hadir">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg>
             <span>Laporan</span>

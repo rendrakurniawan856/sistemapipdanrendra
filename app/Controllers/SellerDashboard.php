@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\ProductModerationPolicy;
 use App\Models\ProductModel;
 use App\Models\UserModel;
 
@@ -25,7 +26,10 @@ class SellerDashboard extends BaseController
             return redirect()->to('/seller/dashboard');
         }
 
-        return view('seller/pending_approval', ['sellerName' => $user['nama_lengkap']]);
+        return view('seller/pending_approval', [
+            'sellerName' => $user['nama_lengkap'],
+            'sellerApproved' => (int) ($user['seller_approved'] ?? 0),
+        ]);
     }
 
     public function index()
@@ -191,6 +195,10 @@ class SellerDashboard extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
+        if (ProductModerationPolicy::isProhibited($this->productData())) {
+            return redirect()->back()->withInput()->with('errors', ['Produk minuman beralkohol tidak boleh dijual di kantin sekolah.']);
+        }
+
         $image = $this->request->getFile('image');
         $imagePath = $this->saveProductImage($image);
         $inserted = (new ProductModel())->insert($this->productData() + [
@@ -221,6 +229,10 @@ class SellerDashboard extends BaseController
         }
 
         $data = $this->productData();
+        if (ProductModerationPolicy::isProhibited($data)) {
+            return redirect()->back()->withInput()->with('errors', ['Produk minuman beralkohol tidak boleh dijual di kantin sekolah.']);
+        }
+
         $data['product_approved'] = 0;
         $newImagePath = null;
         if ($hasNewImage) {

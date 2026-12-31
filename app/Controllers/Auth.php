@@ -58,6 +58,7 @@ class Auth extends BaseController
             'username'     => $this->request->getPost('username'),
             'role'         => $this->request->getPost('role'),
             'password'     => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+            'created_at'   => \CodeIgniter\I18n\Time::now()->toDateTimeString(),
         ];
         if ($data['role'] === 'penjual') {
             $data['seller_approved'] = 0;
