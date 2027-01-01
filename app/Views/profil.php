@@ -1,7 +1,7 @@
 <?php
 $inisial = mb_strtoupper(mb_substr($user['nama_lengkap'], 0, 1));
 $nilai = static fn ($k) => esc(old($k) ?? ($user[$k] ?? ''), 'attr');
-$menu = [['dashboard', '🏠', 'Dashboard'], ['toko', '🏪', 'Toko'], ['toko', '🛒', 'Keranjang'],
+$menu = [['dashboard', '🏠', 'Dashboard'], ['toko', '🏪', 'Toko'], ['keranjang', '🛒', 'Keranjang'],
          ['riwayat', '🕒', 'Riwayat Pesanan'], ['profil', '👤', 'Profil'], ['tentang', '❓', 'Bantuan']];
 ?>
 <!DOCTYPE html>
@@ -84,7 +84,7 @@ h2+p{margin:2px 0 18px;padding-bottom:16px;border-bottom:1px solid #e8ebf2;color
                 </dl>
             </section>
             <section class="kotak stat">
-                <div>🛍️<b>0</b>Total Pesanan</div><div>✅<b>0</b>Selesai</div><div>🕒<b>0</b>Dalam Proses</div>
+                <div>🛍️<b><?= (int) ($totalOrders ?? 0) ?></b>Total Pesanan</div><div>✅<b><?= (int) ($doneOrders ?? 0) ?></b>Selesai</div><div>🕒<b><?= (int) ($activeOrders ?? 0) ?></b>Dalam Proses</div>
             </section>
         </div>
         <div>

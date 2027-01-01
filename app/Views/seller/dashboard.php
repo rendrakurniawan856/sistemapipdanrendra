@@ -37,10 +37,24 @@
                     <div class="seller-table-wrap">
                         <table>
                             <thead><tr><th>ID Pesanan</th><th>Nama Pembeli</th><th>Total</th><th>Status</th><th>Tanggal</th></tr></thead>
-                            <tbody><tr><td colspan="5"><div class="seller-empty">
+                            <tbody>
+                            <?php if (! empty($orders)) : ?>
+                                <?php foreach ($orders as $order) : ?>
+                                    <tr>
+                                        <td>#<?= (int) $order['id'] ?></td>
+                                        <td><?= esc($order['buyer_name']) ?></td>
+                                        <td>Rp<?= number_format((float) $order['total'], 0, ',', '.') ?></td>
+                                        <td><?= esc(ucfirst($order['status'])) ?></td>
+                                        <td><?= date('d-m-Y H:i', strtotime($order['created_at'])) ?></td>
+                                    </tr>
+                                <?php endforeach ?>
+                            <?php else : ?>
+                            <tr><td colspan="5"><div class="seller-empty">
                                 <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 20h38l12 12v28H12V20Zm38 0v14h14M22 34h18M22 43h28M22 52h18"/><circle cx="55" cy="56" r="13"/><path d="m64 65 8 8"/></svg>
                                 <strong>Belum ada pesanan terbaru.</strong>
-                            </div></td></tr></tbody>
+                            </div></td></tr>
+                            <?php endif ?>
+                            </tbody>
                         </table>
                     </div>
                 </article>

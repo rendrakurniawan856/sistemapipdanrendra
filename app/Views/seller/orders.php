@@ -33,7 +33,7 @@
                     </h2>
                     <label class="seller-search">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-                        <input type="search" placeholder="Cari ID pesanan atau nama produk..." disabled>
+                        <input id="seller-order-search" type="search" placeholder="Cari ID pesanan atau nama produk...">
                     </label>
                 </header>
                 <div class="seller-table-wrap">
@@ -51,15 +51,34 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr>
-                            <td colspan="8">
-                                <div class="seller-list-empty">
-                                    <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 14h38l12 12v40H12V14Zm38 0v14h12M22 35h29M22 44h23M22 53h18"/><circle cx="54" cy="55" r="12"/><path d="m63 64 8 8"/></svg>
-                                    <strong>Belum ada pesanan.</strong>
-                                    <span>Pesanan yang masuk akan ditampilkan di sini.</span>
-                                </div>
-                            </td>
-                        </tr>
+                        <?php if (! empty($orders)) : ?>
+                            <?php foreach ($orders as $index => $order) : ?>
+                                <?php $names = implode(', ', array_column($order['items'], 'name')); ?>
+                                <tr data-search="<?= esc(strtolower('#' . $order['id'] . ' ' . $names . ' ' . $order['buyer_name']), 'attr') ?>">
+                                    <td><?= $index + 1 ?></td>
+                                    <td>#<?= (int) $order['id'] ?></td>
+                                    <td><?= esc($names) ?></td>
+                                    <td><?= array_sum(array_column($order['items'], 'quantity')) ?></td>
+                                    <td>Rp<?= number_format((float) $order['total'], 0, ',', '.') ?></td>
+                                    <td><span class="seller-approval is-pending"><?= esc(ucfirst($order['status'])) ?></span></td>
+                                    <td><?= date('d-m-Y H:i', strtotime($order['created_at'])) ?></td>
+                                    <td>
+                                        <?php if ($order['status'] !== 'dibatalkan') : ?>
+                                        <form action="<?= site_url('seller/orders/' . $order['id'] . '/status') ?>" method="post">
+                                            <?= csrf_field() ?>
+                                            <select name="status" onchange="this.form.submit()">
+                                                <?php foreach (['diproses', 'siap diambil', 'selesai', 'dibatalkan'] as $status) : ?>
+                                                    <option value="<?= esc($status) ?>" <?= $order['status'] === $status ? 'selected' : '' ?>><?= esc(ucfirst($status)) ?></option>
+                                                <?php endforeach ?>
+                                            </select>
+                                        </form>
+                                        <?php else : ?>- <?php endif ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach ?>
+                        <?php else : ?>
+                            <tr><td colspan="8"><div class="seller-list-empty"><strong>Belum ada pesanan.</strong><span>Pesanan yang masuk akan ditampilkan di sini.</span></div></td></tr>
+                        <?php endif ?>
                         </tbody>
                     </table>
                 </div>
@@ -72,5 +91,13 @@
         </footer>
     </div>
 </div>
+<script>
+document.getElementById('seller-order-search').addEventListener('input', function () {
+    const keyword = this.value.trim().toLowerCase();
+    document.querySelectorAll('.seller-orders-table tbody tr[data-search]').forEach(function (row) {
+        row.hidden = !row.dataset.search.includes(keyword);
+    });
+});
+</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 $nama = (string) (session('nama_lengkap') ?: 'Pengguna');
 $pesanan = [];
 $produkTersedia = $produkTersedia ?? [];
-$menu = [['dashboard', '🏠', 'Dashboard'], ['toko', '🏪', 'Toko'], ['toko', '🛒', 'Keranjang'],
+$menu = [['dashboard', '🏠', 'Dashboard'], ['toko', '🏪', 'Toko'], ['keranjang', '🛒', 'Keranjang'],
          ['riwayat', '🕒', 'Riwayat Pesanan'], ['profil', '👤', 'Profil'], ['tentang', '❓', 'Bantuan']];
 ?>
 <!DOCTYPE html>
@@ -132,12 +132,13 @@ h1{margin:0;font-size:2.3rem}
             <?php if ($pesanan === []) : ?>
                 <div class="pesanan-kosong">Belum ada pesanan terbaru.</div>
             <?php endif ?>
-            <?php foreach ($pesanan as [$img, $produk, $info, $kelas, $status, $tgl, $jam]) : ?>
+            <?php foreach ($pesanan as $pesananItem) : ?>
+                <?php $namaProduk = implode(', ', array_column($pesananItem['items'], 'name')); ?>
                 <div class="baris">
-                    <img src="<?= base_url("assets/dashboard/$img.jpg") ?>" alt="">
-                    <div><b><?= $produk ?></b><br><?= $info ?></div>
-                    <span class="status <?= $kelas ?>"><?= $status ?></span>
-                    <div class="waktu"><?= $tgl ?><br><?= $jam ?></div>
+                    <img src="<?= esc(base_url('assets/dashboard/hero.jpg'), 'attr') ?>" alt="">
+                    <div><b><?= esc($namaProduk) ?></b><br>Pesanan #<?= (int) $pesananItem['id'] ?></div>
+                    <span class="status <?= $pesananItem['status'] === 'dibatalkan' ? 'tunggu' : 'proses' ?>"><?= esc(ucfirst($pesananItem['status'])) ?></span>
+                    <div class="waktu"><?= date('d-m-Y', strtotime($pesananItem['created_at'])) ?><br><?= date('H:i', strtotime($pesananItem['created_at'])) ?></div>
                 </div>
             <?php endforeach ?>
         </div>

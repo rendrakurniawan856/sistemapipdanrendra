@@ -7,7 +7,13 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->get('/', 'Home::index');
 $routes->get('/toko', 'Toko::index');
-$routes->get('/riwayat', static fn () => view('riwayat'));
+$routes->get('/keranjang', 'Order::cart', ['filter' => 'auth']);
+$routes->post('/keranjang/add', 'Order::add', ['filter' => 'auth']);
+$routes->post('/keranjang/update', 'Order::updateCart', ['filter' => 'auth']);
+$routes->get('/keranjang/remove/(:num)', 'Order::removeCart/$1', ['filter' => 'auth']);
+$routes->post('/pesanan/checkout', 'Order::checkout', ['filter' => 'auth']);
+$routes->post('/pesanan/cancel/(:num)', 'Order::cancel/$1', ['filter' => 'auth']);
+$routes->get('/riwayat', 'Order::history', ['filter' => 'auth']);
 $routes->get('/tentang', static fn () => view('tentang'));
 
 
@@ -40,6 +46,7 @@ $routes->get('/seller/products/(:num)/edit', 'SellerDashboard::editProduct/$1', 
 $routes->post('/seller/products', 'SellerDashboard::createProduct', ['filter' => 'auth']);
 $routes->post('/seller/products/(:num)', 'SellerDashboard::updateProduct/$1', ['filter' => 'auth']);
 $routes->post('/seller/products/(:num)/delete', 'SellerDashboard::deleteProduct/$1', ['filter' => 'auth']);
+$routes->post('/seller/orders/(:num)/status', 'SellerDashboard::updateOrderStatus/$1', ['filter' => 'auth']);
 $routes->get('/profil', 'Profil::index', ['filter' => 'auth']);
 $routes->get('/profil', 'Profil::index', ['filter' => 'auth']);
 $routes->post('/profil/update', 'Profil::update', ['filter' => 'auth']);

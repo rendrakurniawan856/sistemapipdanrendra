@@ -32,8 +32,8 @@ $menu = ['/' => 'Beranda', 'toko' => 'Toko', 'riwayat' => 'Riwayat', 'tentang' =
     </div>
 
     <div class="sj-aksi">
-        <?php if (url_is('toko')) : ?>
-            <span>🛒 <b id="hitung">0</b></span>
+        <?php if (session('logged_in')) : ?>
+            <a href="<?= site_url('keranjang') ?>">🛒 <b id="hitung"><?= count(session()->get('cart') ?? []) ?></b></a>
         <?php endif ?>
         <?php if (session('logged_in')) : ?>
             <a href="<?= site_url('profil') ?>">Profil</a>

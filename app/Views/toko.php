@@ -89,6 +89,14 @@
         .produk-kartu__bawah { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .produk-kartu__harga { color: #16449e; font-size: 17px; font-weight: 800; }
         .produk-kartu__stok { color: #687796; font-size: 12px; }
+        .produk-kartu__aksi { display: flex; gap: 8px; margin-top: 14px; }
+        .produk-kartu__aksi form { flex: 1; }
+        .produk-kartu__beli,
+        .produk-kartu__jumlah { height: 40px; border-radius: 20px; font: inherit; font-weight: 700; }
+        .produk-kartu__jumlah { width: 62px; border: 1px solid #dfe7f5; text-align: center; color: var(--navy); }
+        .produk-kartu__beli { width: 100%; border: 0; background: var(--navy); color: #fff; cursor: pointer; }
+        .toko__pesan { max-width: 1200px; margin: 18px auto -8px; padding: 12px 18px; border-radius: 12px; background: #dcf5e6; color: #087a3d; }
+        .toko__pesan--error { background: #fde4e4; color: #b91c1c; }
         .produk-kosong-hasil { max-width: 1200px; margin: 0 auto; padding: 30px 24px; text-align: center; color: #687796; }
         @media (max-width: 960px) { .toko__produk { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (max-width: 720px) {
@@ -113,6 +121,8 @@
 
 <?= view('navbar') ?>
 <main class="toko container">
+    <?php if (session('success')) : ?><div class="toko__pesan"><?= esc(session('success')) ?></div><?php endif ?>
+    <?php if (session('error')) : ?><div class="toko__pesan toko__pesan--error"><?= esc(session('error')) ?></div><?php endif ?>
     <section class="toko__banner">
         <div class="toko__copy">
             <h1 class="toko__judul">Toko</h1>
@@ -135,7 +145,7 @@
             <button type="button" data-kategori="makanan">🍔&nbsp; Makanan</button>
             <button type="button" data-kategori="snack">🍱&nbsp; Snack</button>
         </div>
-        <button class="toko__urutkan" type="button">Urutkan
+        <button class="toko__urutkan" type="button" id="urutkan-produk">Urutkan
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
         </button>
     </section>
@@ -172,6 +182,18 @@
                         <span class="produk-kartu__harga">Rp<?= number_format((float) $item['price'], 0, ',', '.') ?></span>
                         <span class="produk-kartu__stok">Stok <?= (int) $item['stock'] ?></span>
                     </div>
+                    <?php if (session('logged_in')) : ?>
+                    <div class="produk-kartu__aksi">
+                        <form action="<?= site_url('keranjang/add') ?>" method="post">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="product_id" value="<?= (int) $item['id'] ?>">
+                            <input class="produk-kartu__jumlah" type="number" name="quantity" value="1" min="1" max="<?= (int) $item['stock'] ?>" aria-label="Jumlah <?= esc($item['name'], 'attr') ?>">
+                            <button class="produk-kartu__beli" type="submit">Tambah ke Keranjang</button>
+                        </form>
+                    </div>
+                    <?php else : ?>
+                    <div class="produk-kartu__aksi"><a class="produk-kartu__beli" style="display:grid;place-items:center" href="<?= site_url('login') ?>">Login untuk Membeli</a></div>
+                    <?php endif ?>
                 </div>
             </article>
         <?php endforeach ?>
@@ -221,6 +243,21 @@ function filterProduk() {
     var kosong = document.querySelector('.produk-kosong-hasil');
     if (kosong) kosong.hidden = tampil > 0;
 }
+
+var urutan = 'terbaru';
+var urutanAsli = [];
+var daftarProduk = document.querySelector('.toko__produk');
+if (daftarProduk) urutanAsli = Array.from(daftarProduk.querySelectorAll('.produk-kartu'));
+document.getElementById('urutkan-produk').addEventListener('click', function () {
+    var daftar = document.querySelector('.toko__produk');
+    if (!daftar) return;
+    urutan = urutan === 'terbaru' ? 'nama' : 'terbaru';
+    var kartu = urutan === 'nama'
+        ? Array.from(daftar.querySelectorAll('.produk-kartu')).sort(function (a, b) { return a.dataset.nama.localeCompare(b.dataset.nama); })
+        : urutanAsli.slice();
+    kartu.forEach(function (item) { daftar.appendChild(item); });
+    this.childNodes[0].nodeValue = urutan === 'nama' ? 'Nama A-Z ' : 'Urutkan ';
+});
 </script>
 
 </body>

@@ -5,6 +5,8 @@ namespace App\Controllers;
 use App\Libraries\ProductModerationPolicy;
 use App\Models\ProductModel;
 use App\Models\UserModel;
+use App\Models\OrderModel;
+use App\Models\OrderItemModel;
 
 class SellerDashboard extends BaseController
 {
@@ -34,12 +36,27 @@ class SellerDashboard extends BaseController
 
     public function index()
     {
-        return $this->renderSellerPage('seller/dashboard', 'dashboard');
+        $seller = $this->sellerPageData('dashboard');
+        if ($seller instanceof \CodeIgniter\HTTP\RedirectResponse) return $seller;
+        $seller['orders'] = (new OrderModel())->where('seller_id', session()->get('id'))->orderBy('created_at', 'DESC')->limit(5)->findAll();
+        foreach ($seller['orders'] as &$order) {
+            $buyer = (new UserModel())->find($order['buyer_id']);
+            $order['buyer_name'] = $buyer['nama_lengkap'] ?? 'Pembeli';
+        }
+        return view('seller/dashboard', $seller);
     }
 
     public function orders()
     {
-        return $this->renderSellerPage('seller/orders', 'orders');
+        $seller = $this->sellerPageData('orders');
+        if ($seller instanceof \CodeIgniter\HTTP\RedirectResponse) return $seller;
+        $seller['orders'] = (new OrderModel())->where('seller_id', session()->get('id'))->orderBy('created_at', 'DESC')->findAll();
+        foreach ($seller['orders'] as &$order) {
+            $buyer = (new UserModel())->find($order['buyer_id']);
+            $order['buyer_name'] = $buyer['nama_lengkap'] ?? 'Pembeli';
+            $order['items'] = (new OrderItemModel())->where('order_id', $order['id'])->findAll();
+        }
+        return view('seller/orders', $seller);
     }
 
     public function profile()
@@ -250,6 +267,27 @@ class SellerDashboard extends BaseController
         }
 
         return redirect()->to('/seller/products')->with('success', 'Produk berhasil diperbarui dan menunggu persetujuan admin.');
+    }
+
+    public function updateOrderStatus(int $orderId)
+    {
+        $seller = $this->sellerPageData('orders');
+        if ($seller instanceof \CodeIgniter\HTTP\RedirectResponse) return $seller;
+
+        $order = (new OrderModel())
+            ->where('id', $orderId)
+            ->where('seller_id', session()->get('id'))
+            ->first();
+        if (! $order) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Pesanan tidak ditemukan.');
+        }
+
+        $status = (string) $this->request->getPost('status');
+        if (! in_array($status, ['diproses', 'siap diambil', 'selesai', 'dibatalkan'], true)) {
+            return redirect()->back()->with('error', 'Status pesanan tidak valid.');
+        }
+        (new OrderModel())->update($orderId, ['status' => $status]);
+        return redirect()->to('/seller/orders')->with('success', 'Status pesanan diperbarui.');
     }
 
     public function deleteProduct(int $productId)

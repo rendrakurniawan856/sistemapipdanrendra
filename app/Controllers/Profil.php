@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Models\UserModel;
+use App\Models\OrderModel;
 
 class Profil extends BaseController
 {
@@ -24,7 +25,16 @@ class Profil extends BaseController
             ]);
         }
 
-        return view('profil', ['user' => $user, 'daftarKelas' => self::KELAS]);
+        $totalOrders = (new OrderModel())->where('buyer_id', session('id'))->countAllResults();
+        $doneOrders = (new OrderModel())->where('buyer_id', session('id'))->where('status', 'selesai')->countAllResults();
+        $activeOrders = (new OrderModel())->where('buyer_id', session('id'))->whereIn('status', ['diproses', 'siap diambil'])->countAllResults();
+        return view('profil', [
+            'user' => $user,
+            'daftarKelas' => self::KELAS,
+            'totalOrders' => $totalOrders,
+            'doneOrders' => $doneOrders,
+            'activeOrders' => $activeOrders,
+        ]);
     }
 
     public function update()
